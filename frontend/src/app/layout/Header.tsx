@@ -2,7 +2,7 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Search, ChevronDown, LogOut, User, Settings, Menu, MessageSquarePlus, FolderOpen, CheckCircle2, XCircle, Bug, BookOpen, Loader2, Upload } from 'lucide-react';
+import { Search, ChevronDown, User, Settings, Menu, MessageSquarePlus, FolderOpen, CheckCircle2, XCircle, Bug, BookOpen, Loader2, Upload } from 'lucide-react';
 import clsx from 'clsx';
 import { SUPPORTED_LANGUAGES, getLanguageByCode } from '../i18n';
 import { useAuthStore } from '@/stores/useAuthStore';
@@ -412,7 +412,8 @@ function LanguageSwitcher({
 function UserMenu() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const logout = useAuthStore((s) => s.logout);
+  // TODO: Re-enable logout when Google Login is implemented
+  // const logout = useAuthStore((s) => s.logout);
   const userEmail = useAuthStore((s) => s.userEmail);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -469,15 +470,7 @@ function UserMenu() {
             <Settings size={14} className="text-content-tertiary" />
             {t('nav.settings', 'Settings')}
           </button>
-          <div className="my-1 border-t border-border-light" role="separator" />
-          <button
-            role="menuitem"
-            onClick={() => { logout(); navigate('/login'); setOpen(false); }}
-            className="flex w-full items-center gap-2.5 px-3 py-2 text-sm text-semantic-error hover:bg-semantic-error-bg transition-colors"
-          >
-            <LogOut size={14} />
-            {t('auth.logout', 'Sign out')}
-          </button>
+          {/* TODO: Re-enable sign-out button when Google Login is implemented */}
         </div>
       )}
     </div>

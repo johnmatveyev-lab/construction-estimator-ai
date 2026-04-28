@@ -37,11 +37,15 @@ const KEY_REFRESH = 'oe_refresh_token';
 const KEY_REMEMBER = 'oe_remember';
 const KEY_EMAIL = 'oe_user_email';
 
+// TODO: Re-enable real authentication when Google Login is implemented.
+// Currently bypassed — the store always reports as authenticated with a
+// stub demo user so the app is fully accessible without sign-in.
+
 export const useAuthStore = create<AuthState>((set) => ({
   accessToken: null,
-  isAuthenticated: false,
-  userEmail: null,
-  userRole: null,
+  isAuthenticated: true, // Always authenticated — login bypassed
+  userEmail: 'demo@constructionestimator.ai',
+  userRole: 'admin',
 
   setTokens: (access, refresh, remember = false, email) => {
     if (remember) {
@@ -66,25 +70,19 @@ export const useAuthStore = create<AuthState>((set) => ({
     });
   },
 
+  // TODO: Re-enable when Google Login is implemented
   logout: () => {
-    localStorage.removeItem(KEY_ACCESS);
-    localStorage.removeItem(KEY_REFRESH);
-    localStorage.removeItem(KEY_REMEMBER);
-    localStorage.removeItem(KEY_EMAIL);
-    sessionStorage.removeItem(KEY_ACCESS);
-    sessionStorage.removeItem(KEY_REFRESH);
-    set({ accessToken: null, isAuthenticated: false, userEmail: null, userRole: null });
+    // No-op — login is bypassed, so logout does nothing
   },
 
   loadFromStorage: () => {
-    const token =
-      localStorage.getItem(KEY_ACCESS) || sessionStorage.getItem(KEY_ACCESS);
-    const email = localStorage.getItem(KEY_EMAIL);
+    // Always report as authenticated with the stub demo user.
+    // When Google Login is wired in, restore the original token-based logic.
     set({
-      accessToken: token,
-      isAuthenticated: Boolean(token),
-      userEmail: email,
-      userRole: decodeRoleFromToken(token),
+      accessToken: null,
+      isAuthenticated: true,
+      userEmail: 'demo@constructionestimator.ai',
+      userRole: 'admin',
     });
   },
 }));

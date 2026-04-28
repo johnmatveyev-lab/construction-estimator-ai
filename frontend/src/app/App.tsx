@@ -1,8 +1,9 @@
 import { Suspense, lazy, useState, useCallback, useEffect } from 'react';
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { AppLayout } from './layout';
 import { DashboardPage } from '@/features/dashboard';
-import { LoginPage, RegisterPage, ForgotPasswordPage } from '@/features/auth';
+// TODO: Re-enable when Google Login is implemented
+// import { LoginPage, RegisterPage, ForgotPasswordPage } from '@/features/auth';
 import { ProjectsPage, CreateProjectPage, ProjectDetailPage, ProjectSettingsPage } from '@/features/projects';
 import { BOQListPage, CreateBOQPage, TemplatesPage } from '@/features/boq';
 import { CostsPage, ImportDatabasePage } from '@/features/costs';
@@ -189,17 +190,9 @@ function PageLoadingInline() {
   );
 }
 
+// TODO: Re-enable auth gating when Google Login is implemented.
+// Currently a passthrough — all routes are accessible without sign-in.
 function RequireAuth({ children }: { children: React.ReactNode }) {
-  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
-  const location = useLocation();
-  if (!isAuthenticated) {
-    // Preserve intended destination so the user lands where they wanted
-    // after signing in (BUG-047). Avoids the "bookmarked /boq then sent
-    // back to /" UX papercut.
-    const next = `${location.pathname}${location.search}`;
-    const qs = next && next !== '/' ? `?next=${encodeURIComponent(next)}` : '';
-    return <Navigate to={`/login${qs}`} replace />;
-  }
   return <>{children}</>;
 }
 
@@ -335,7 +328,6 @@ function useDocumentDirection() {
 }
 
 export default function App() {
-  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   useDocumentDirection();
 
   // DDC-CWICR-OE integrity verification
@@ -348,12 +340,12 @@ export default function App() {
 
   return (
     <Suspense fallback={<LoadingScreen />}>
-      {isAuthenticated && <GlobalShortcuts />}
+      <GlobalShortcuts />
       <Routes>
-        {/* Auth — public */}
-        <Route path="/login" element={isAuthenticated ? <Navigate to="/" replace /> : <LoginPage />} />
-        <Route path="/register" element={isAuthenticated ? <Navigate to="/" replace /> : <RegisterPage />} />
-        <Route path="/forgot-password" element={isAuthenticated ? <Navigate to="/" replace /> : <ForgotPasswordPage />} />
+        {/* Auth routes — bypassed, redirect to dashboard */}
+        <Route path="/login" element={<Navigate to="/" replace />} />
+        <Route path="/register" element={<Navigate to="/" replace />} />
+        <Route path="/forgot-password" element={<Navigate to="/" replace />} />
 
         {/* Onboarding — full-screen, no layout */}
         <Route path="/onboarding" element={
@@ -485,7 +477,7 @@ export default function App() {
         {moduleRoutes}
 
         {/* 404 — catch-all for unknown routes */}
-        <Route path="*" element={isAuthenticated ? <P title="Not Found"><NotFoundPage /></P> : <Navigate to="/login" replace />} />
+        <Route path="*" element={<P title="Not Found"><NotFoundPage /></P>} />
       </Routes>
       <ToastContainer />
       <FloatingQueuePanel />

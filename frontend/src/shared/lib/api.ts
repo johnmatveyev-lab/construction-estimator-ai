@@ -250,13 +250,10 @@ async function request<TResponse>(
     throw err;
   }
 
-  // Handle 401 – logout via auth store and redirect to login.
+  // Handle 401 – log and throw, but don't redirect to login.
+  // TODO: Re-enable logout + redirect when Google Login is implemented.
   if (response.status === 401) {
     logApiError(path, 401, response.statusText);
-    useAuthStore.getState().logout();
-    if (typeof window !== 'undefined' && !window.location.pathname.includes('/login')) {
-      window.location.href = '/login';
-    }
     throw new ApiError(response.status, response.statusText, undefined);
   }
 
