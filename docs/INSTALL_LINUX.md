@@ -1,6 +1,6 @@
-# Installing OpenConstructionERP on Linux (Ubuntu / Debian)
+# Installing Construction Estimator AI on Linux (Ubuntu / Debian)
 
-This page covers the Linux-specific gotchas that the generic `pip install openconstructionerp` instruction does not. If you are on Ubuntu 23.04 or newer (including Ubuntu 26), read this first — `pip install` directly to system Python will fail.
+This page covers the Linux-specific gotchas that the generic `pip install construction-estimator-ai` instruction does not. If you are on Ubuntu 23.04 or newer (including Ubuntu 26), read this first — `pip install` directly to system Python will fail.
 
 Tested on Ubuntu 22.04, 24.04, 26.04 and Debian 12.
 
@@ -11,11 +11,11 @@ Tested on Ubuntu 22.04, 24.04, 26.04 and Debian 12.
 ```bash
 sudo apt update
 sudo apt install -y python3.12 python3.12-venv build-essential libpq-dev libjpeg-dev zlib1g-dev libgeos-dev
-python3.12 -m venv ~/openestimate-venv
-source ~/openestimate-venv/bin/activate
-pip install --upgrade openconstructionerp
-openestimate --version
-openestimate
+python3.12 -m venv ~/cestimate-venv
+source ~/cestimate-venv/bin/activate
+pip install --upgrade construction-estimator-ai
+cestimate --version
+cestimate
 ```
 
 Open http://localhost:8080. Done.
@@ -36,22 +36,22 @@ This is intentional and protects your OS. There are two correct fixes — pick o
 ### Fix A: virtual environment (recommended)
 
 ```bash
-python3.12 -m venv ~/openestimate-venv
-source ~/openestimate-venv/bin/activate
-pip install --upgrade openconstructionerp
+python3.12 -m venv ~/cestimate-venv
+source ~/cestimate-venv/bin/activate
+pip install --upgrade construction-estimator-ai
 ```
 
-The venv is isolated from the system. Reactivate it in any new shell with `source ~/openestimate-venv/bin/activate`.
+The venv is isolated from the system. Reactivate it in any new shell with `source ~/cestimate-venv/bin/activate`.
 
 ### Fix B: pipx (CLI-only, no venv ceremony)
 
 ```bash
 sudo apt install -y pipx
 pipx ensurepath
-pipx install openconstructionerp
+pipx install construction-estimator-ai
 ```
 
-pipx creates a private venv per-tool and exposes the `openestimate` command on your `PATH`. Restart the shell after `ensurepath`.
+pipx creates a private venv per-tool and exposes the `cestimate` command on your `PATH`. Restart the shell after `ensurepath`.
 
 Do **not** use `pip install --break-system-packages` — it can corrupt your system Python.
 
@@ -59,14 +59,14 @@ Do **not** use `pip install --break-system-packages` — it can corrupt your sys
 
 ## 2. Python 3.12 vs 3.13 on Ubuntu 26
 
-OpenConstructionERP requires Python 3.12 or newer (`requires-python = ">=3.12"`). Ubuntu 26 ships with `python3.13` as the default `python3`, which works, but some heavy wheels (pyarrow, opencv-python-headless) may lag a release behind on 3.13. If `pip install` complains about missing wheels on 3.13, fall back to 3.12 explicitly:
+Construction Estimator AI requires Python 3.12 or newer (`requires-python = ">=3.12"`). Ubuntu 26 ships with `python3.13` as the default `python3`, which works, but some heavy wheels (pyarrow, opencv-python-headless) may lag a release behind on 3.13. If `pip install` complains about missing wheels on 3.13, fall back to 3.12 explicitly:
 
 ```bash
 sudo apt install -y python3.12 python3.12-venv
-python3.12 -m venv ~/openestimate-venv
-source ~/openestimate-venv/bin/activate
+python3.12 -m venv ~/cestimate-venv
+source ~/cestimate-venv/bin/activate
 python --version   # Python 3.12.x
-pip install --upgrade openconstructionerp
+pip install --upgrade construction-estimator-ai
 ```
 
 On Ubuntu 22.04 / Debian 12 where 3.12 is not in the default repos, use the deadsnakes PPA:
@@ -81,7 +81,7 @@ sudo apt install -y python3.12 python3.12-venv
 
 ## 3. System packages for source-build fallback
 
-OpenConstructionERP depends on pandas, pyarrow, opencv-python-headless, Pillow, asyncpg, psycopg2-binary, cryptography. All of these publish manylinux wheels, so a fresh `pip install` on a supported architecture downloads pre-built binaries — no compiler needed.
+Construction Estimator AI depends on pandas, pyarrow, opencv-python-headless, Pillow, asyncpg, psycopg2-binary, cryptography. All of these publish manylinux wheels, so a fresh `pip install` on a supported architecture downloads pre-built binaries — no compiler needed.
 
 If pip falls back to building from source (uncommon CPU architecture, very new Python, locked-down corporate mirror), install the development headers first:
 
@@ -100,9 +100,9 @@ sudo apt install -y \
 ## 4. Verify the install
 
 ```bash
-openestimate --version
-openestimate doctor    # per-check OK / WARN / ERROR report
-openestimate           # starts the server on port 8080
+cestimate --version
+cestimate doctor    # per-check OK / WARN / ERROR report
+cestimate           # starts the server on port 8080
 ```
 
 Then open http://localhost:8080. The first boot creates a SQLite database and seeds the three demo accounts (see the main README).
@@ -122,27 +122,27 @@ sudo lsof -iTCP:8080 -sTCP:LISTEN
 Run on a different port:
 
 ```bash
-openestimate --port 9090
+cestimate --port 9090
 # or via env var
-OE_PORT=9090 openestimate
+OE_PORT=9090 cestimate
 ```
 
 ---
 
 ## 6. Running as a systemd service (optional)
 
-For a long-running deployment, drop a unit file at `/etc/systemd/system/openestimate.service`:
+For a long-running deployment, drop a unit file at `/etc/systemd/system/cestimate.service`:
 
 ```ini
 [Unit]
-Description=OpenConstructionERP
+Description=Construction Estimator AI
 After=network.target
 
 [Service]
 Type=simple
 User=oe
 WorkingDirectory=/home/oe
-ExecStart=/home/oe/openestimate-venv/bin/openestimate
+ExecStart=/home/oe/cestimate-venv/bin/cestimate
 Restart=on-failure
 Environment=OE_PORT=8080
 
@@ -152,9 +152,9 @@ WantedBy=multi-user.target
 
 ```bash
 sudo systemctl daemon-reload
-sudo systemctl enable --now openestimate
-sudo systemctl status openestimate
-journalctl -u openestimate -f
+sudo systemctl enable --now cestimate
+sudo systemctl status cestimate
+journalctl -u cestimate -f
 ```
 
 ---
@@ -166,8 +166,8 @@ journalctl -u openestimate -f
 | `error: externally-managed-environment` | PEP 668 | Use venv or pipx (section 1) |
 | `Could not find a version that satisfies the requirement` | Python <3.12 | Install python3.12 (section 2) |
 | Long compile output, then a `gcc` error | Source build, missing headers | Install apt packages (section 3) |
-| `ModuleNotFoundError` after install | Wrong venv active | Re-run `source ~/openestimate-venv/bin/activate` |
+| `ModuleNotFoundError` after install | Wrong venv active | Re-run `source ~/cestimate-venv/bin/activate` |
 | `Address already in use` | Port 8080 taken | `ss -tlnp \| grep 8080` then `--port 9090` (section 5) |
-| `openestimate: command not found` after pipx | Path not refreshed | `pipx ensurepath` then open a new shell |
+| `cestimate: command not found` after pipx | Path not refreshed | `pipx ensurepath` then open a new shell |
 
-If you still cannot install, run `openestimate doctor` (or `python -m openconstructionerp doctor`) and open an issue with the full output: https://github.com/datadrivenconstruction/OpenConstructionERP/issues
+If you still cannot install, run `cestimate doctor` (or `python -m construction-estimator-ai doctor`) and open an issue with the full output: https://github.com/datadrivenconstruction/construction-estimator-ai/issues

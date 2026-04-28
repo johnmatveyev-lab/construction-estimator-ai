@@ -1,8 +1,8 @@
 #!/bin/bash
-# OpenConstructionERP — One-Line Installer for Linux / macOS
+# Construction Estimator AI — One-Line Installer for Linux / macOS
 #
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/datadrivenconstruction/OpenConstructionERP/main/scripts/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/datadrivenconstruction/construction-estimator-ai/main/scripts/install.sh | bash
 #
 # What it does:
 #   1. If Docker is installed → runs via docker compose
@@ -11,7 +11,7 @@
 #
 # Environment variables:
 #   OE_VERSION     - Version to install (default: latest)
-#   OE_INSTALL_DIR - Installation directory (default: ~/.openconstructionerp)
+#   OE_INSTALL_DIR - Installation directory (default: ~/.construction-estimator-ai)
 #   OE_METHOD      - Force method: docker, pip, uv (default: auto-detect)
 #   OE_PORT        - Port to run on (default: 8080)
 
@@ -19,10 +19,10 @@ set -euo pipefail
 
 # ── Configuration ────────────────────────────────────────────────────
 OE_VERSION="${OE_VERSION:-latest}"
-OE_INSTALL_DIR="${OE_INSTALL_DIR:-$HOME/.openconstructionerp}"
+OE_INSTALL_DIR="${OE_INSTALL_DIR:-$HOME/.construction-estimator-ai}"
 OE_METHOD="${OE_METHOD:-auto}"
 OE_PORT="${OE_PORT:-8080}"
-OE_REPO="https://github.com/datadrivenconstruction/OpenConstructionERP"
+OE_REPO="https://github.com/datadrivenconstruction/construction-estimator-ai"
 
 # ── Colors ───────────────────────────────────────────────────────────
 RED='\033[0;31m'
@@ -96,14 +96,14 @@ install_uv() {
         export PATH="$HOME/.local/bin:$PATH"
     fi
 
-    # Install OpenConstructionERP (PyPI package name — see pyproject.toml).
+    # Install Construction Estimator AI (PyPI package name — see pyproject.toml).
     # Honour OE_VERSION env var (advertised in file header).
     if [ "$OE_VERSION" = "latest" ]; then
-        uv tool install openconstructionerp
+        uv tool install construction-estimator-ai
     else
-        uv tool install "openconstructionerp==$OE_VERSION"
+        uv tool install "construction-estimator-ai==$OE_VERSION"
     fi
-    ok "OpenConstructionERP installed!"
+    ok "Construction Estimator AI installed!"
 
     # Create systemd service if on Linux
     if [ "$(uname -s)" = "Linux" ] && command -v systemctl &>/dev/null; then
@@ -111,8 +111,8 @@ install_uv() {
     fi
 
     echo ""
-    echo "Run: openestimate serve --port $OE_PORT"
-    echo "     openestimate serve --port $OE_PORT --open  # Also opens browser"
+    echo "Run: cestimate serve --port $OE_PORT"
+    echo "     cestimate serve --port $OE_PORT --open  # Also opens browser"
 }
 
 install_pip() {
@@ -146,36 +146,36 @@ install_pip() {
     # pin honours the env var advertised in the file header.
     pip install --upgrade pip
     if [ "$OE_VERSION" = "latest" ]; then
-        pip install --upgrade openconstructionerp
+        pip install --upgrade construction-estimator-ai
     else
-        pip install --upgrade "openconstructionerp==$OE_VERSION"
+        pip install --upgrade "construction-estimator-ai==$OE_VERSION"
     fi
 
-    ok "OpenConstructionERP installed in $OE_INSTALL_DIR/venv"
+    ok "Construction Estimator AI installed in $OE_INSTALL_DIR/venv"
 
     # Create convenience script
     cat > "$OE_INSTALL_DIR/start.sh" << 'SCRIPT'
 #!/bin/bash
 source "$(dirname "$0")/venv/bin/activate"
-openconstructionerp serve "$@"
+construction-estimator-ai serve "$@"
 SCRIPT
     chmod +x "$OE_INSTALL_DIR/start.sh"
 
     echo ""
     echo "Run: $OE_INSTALL_DIR/start.sh --port $OE_PORT"
-    echo " Or: source $OE_INSTALL_DIR/venv/bin/activate && openconstructionerp serve"
+    echo " Or: source $OE_INSTALL_DIR/venv/bin/activate && construction-estimator-ai serve"
 }
 
 create_systemd_service() {
-    local service_file="$HOME/.config/systemd/user/openestimate.service"
+    local service_file="$HOME/.config/systemd/user/cestimate.service"
     mkdir -p "$(dirname "$service_file")"
 
     local oe_bin
-    oe_bin="$(which openconstructionerp 2>/dev/null || echo "$HOME/.local/bin/openconstructionerp")"
+    oe_bin="$(which construction-estimator-ai 2>/dev/null || echo "$HOME/.local/bin/construction-estimator-ai")"
 
     cat > "$service_file" << EOF
 [Unit]
-Description=OpenConstructionERP Server
+Description=Construction Estimator AI Server
 After=network.target
 
 [Service]
@@ -189,14 +189,14 @@ WantedBy=default.target
 EOF
 
     systemctl --user daemon-reload
-    info "Systemd service created. Enable with: systemctl --user enable --now openconstructionerp"
+    info "Systemd service created. Enable with: systemctl --user enable --now construction-estimator-ai"
 }
 
 # ── Main ─────────────────────────────────────────────────────────────
 main() {
     echo ""
     echo "  ╔═══════════════════════════════════════════════╗"
-    echo "  ║      OpenConstructionERP Installer            ║"
+    echo "  ║      Construction Estimator AI Installer            ║"
     echo "  ║      Construction Cost Estimation Platform    ║"
     echo "  ╚═══════════════════════════════════════════════╝"
     echo ""

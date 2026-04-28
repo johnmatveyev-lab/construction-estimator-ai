@@ -1,4 +1,4 @@
-# OpenConstructionERP — ENHANCEMENTS (Part 4)
+# Construction Estimator AI — ENHANCEMENTS (Part 4)
 
 **Дата:** 2026-04-18
 **Предыдущие части:** Part 1 (10), Part 2 (16), Part 3 (12) — всего 38 улучшений
@@ -55,7 +55,7 @@ Unauthenticated navigation → `<Navigate to="/login?next={current}" />`. `/logi
 См. BUG-046 список. Добавить `ForeignKey("oe_projects_project.id", ondelete="CASCADE")` (для project_id), `ForeignKey("oe_users_user.id", ondelete="SET NULL")` (для created_by / author_id — чтобы audit не стирался).
 
 ### ENH-046 · HIGH · auth — random secret on first boot
-Если `JWT_SECRET` не задан в env — generate `secrets.token_urlsafe(32)` и persist в `~/.openestimate/jwt_secret.txt` (chmod 600). Never ship hard-coded default that works в production.
+Если `JWT_SECRET` не задан в env — generate `secrets.token_urlsafe(32)` и persist в `~/.cestimate/jwt_secret.txt` (chmod 600). Never ship hard-coded default that works в production.
 
 ### ENH-047 · HIGH · ai — Pydantic output validation
 ```python

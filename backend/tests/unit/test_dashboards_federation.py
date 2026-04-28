@@ -1,4 +1,4 @@
-# DDC-CWICR-OE: DataDrivenConstruction · OpenConstructionERP
+# DDC-CWICR-OE: DataDrivenConstruction · Construction Estimator AI
 # Copyright (c) 2026 Artem Boiko / DataDrivenConstruction
 """T10 unit tests — Multi-Source Project Federation.
 

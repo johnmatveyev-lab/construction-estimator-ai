@@ -1,4 +1,4 @@
-# OpenConstructionERP — ENHANCEMENTS (Part 5)
+# Construction Estimator AI — ENHANCEMENTS (Part 5)
 
 **Дата:** 2026-04-18
 **Предыдущие части:** 1 (10), 2 (16), 3 (12), 4 (38) — всего 76
@@ -20,7 +20,7 @@
 ### ENH-077 · CRITICAL · rbac — role-guard on destructive DELETEs
 Дефолт для `DELETE /api/*/actions/clear-*/` и `DELETE /api/demo/*` = admin-only. Добавить decorator `@require_role("admin")` или explicit permission check. Решает BUG-115/116/117.
 
-Ещё лучше: cost DB clear / demo reset **не должны быть HTTP endpoints** — только CLI (`openestimate seed --reset-cost-db`). HTTP-exposed destructive ops — always footgun.
+Ещё лучше: cost DB clear / demo reset **не должны быть HTTP endpoints** — только CLI (`cestimate seed --reset-cost-db`). HTTP-exposed destructive ops — always footgun.
 
 ### ENH-078 · CRITICAL · perf — move to PostgreSQL for non-single-user deployments
 SQLite `busy_timeout=30000` + WAL **не решает** concurrent write pattern (BUG-118: 93.5% error rate на 20 concurrent writers; BUG-119: reads +146843% degradation под write pressure).

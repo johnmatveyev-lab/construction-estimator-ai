@@ -1,4 +1,4 @@
-# OpenConstructionERP
+# Construction Estimator AI
 
 **The #1 open-source platform for construction cost estimation**
 
@@ -6,7 +6,7 @@ Professional BOQ, 4D scheduling, 5D cost model, AI-powered estimation, CAD/BIM t
 
 ---
 
-> ### ▶ After `pip install`, type one command: **`openestimate`**
+> ### ▶ After `pip install`, type one command: **`cestimate`**
 >
 > That's the only thing you need to remember. It prints a welcome,
 > asks **press `o` + Enter** to open the app in your browser, then
@@ -17,16 +17,16 @@ Professional BOQ, 4D scheduling, 5D cost model, AI-powered estimation, CAD/BIM t
 ## Quick Start
 
 ```bash
-pip install --upgrade openconstructionerp
-openestimate                 # welcome screen + o-to-open-browser + server
+pip install --upgrade construction-estimator-ai
+cestimate                 # welcome screen + o-to-open-browser + server
 ```
 
 > **Requires Python 3.12+.** Check with `python --version`.
 
-That's the whole first run. The bare `openestimate` command:
+That's the whole first run. The bare `cestimate` command:
 
 1. Prints a welcome with links to docs, issues, and the community chat.
-2. Creates a local SQLite database and data folder under `~/.openestimate/`.
+2. Creates a local SQLite database and data folder under `~/.cestimate/`.
 3. Starts the server at **http://127.0.0.1:8080** and opens your browser.
 
 Demo login: `demo@openestimator.io` / `DemoPass1234!`
@@ -34,17 +34,17 @@ Demo login: `demo@openestimator.io` / `DemoPass1234!`
 Prefer explicit steps? Run them yourself:
 
 ```bash
-openestimate init-db         # create the local database
-openestimate serve           # start the server
-openestimate doctor          # health check if anything looks wrong
-openestimate welcome         # re-print the welcome screen + support links
+cestimate init-db         # create the local database
+cestimate serve           # start the server
+cestimate doctor          # health check if anything looks wrong
+cestimate welcome         # re-print the welcome screen + support links
 ```
 
 ### Where to ask questions
 
 - **Community chat (Telegram):** https://t.me/datadrivenconstruction
-- **Bug reports / feature requests:** https://github.com/datadrivenconstruction/OpenConstructionERP/issues
-- **Docs:** https://openconstructionerp.com/docs
+- **Bug reports / feature requests:** https://github.com/datadrivenconstruction/construction-estimator-ai/issues
+- **Docs:** https://constructionestimator.ai/docs
 
 ## Features
 
@@ -61,19 +61,19 @@ openestimate welcome         # re-print the welcome screen + support links
 ## CLI Commands
 
 ```bash
-openestimate serve   [--host HOST] [--port PORT] [--data-dir DIR] [--open] [--quiet]
-openestimate init-db [--data-dir DIR]    # Create local SQLite DB + data dirs
-openestimate doctor  [--port PORT]       # Run installation health checks
-openestimate seed    [--demo]            # Load demo project data
-openestimate version                     # Show version info
+cestimate serve   [--host HOST] [--port PORT] [--data-dir DIR] [--open] [--quiet]
+cestimate init-db [--data-dir DIR]    # Create local SQLite DB + data dirs
+cestimate doctor  [--port PORT]       # Run installation health checks
+cestimate seed    [--demo]            # Load demo project data
+cestimate version                     # Show version info
 ```
 
-The `openconstructionerp` command is also available as a longer alias for both binaries.
+The `construction-estimator-ai` command is also available as a longer alias for both binaries.
 
 ## Links
 
-- [Documentation](https://openconstructionerp.com/docs)
-- [GitHub](https://github.com/datadrivenconstruction/OpenConstructionERP)
+- [Documentation](https://constructionestimator.ai/docs)
+- [GitHub](https://github.com/datadrivenconstruction/construction-estimator-ai)
 - [Telegram Community](https://t.me/datadrivenconstruction)
 
 ## License

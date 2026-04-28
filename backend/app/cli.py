@@ -1,19 +1,19 @@
-"""OpenConstructionERP CLI — run the platform from the command line.
+"""Construction Estimator AI CLI — run the platform from the command line.
 
 Usage:
-    openestimate serve   [--host HOST] [--port PORT] [--data-dir DIR] [--open]
-    openestimate init-db [--data-dir DIR]
-    openestimate doctor  [--host HOST] [--port PORT] [--data-dir DIR]
-    openestimate seed    [--demo] [--data-dir DIR]
-    openestimate version
+    cestimate serve   [--host HOST] [--port PORT] [--data-dir DIR] [--open]
+    cestimate init-db [--data-dir DIR]
+    cestimate doctor  [--host HOST] [--port PORT] [--data-dir DIR]
+    cestimate seed    [--demo] [--data-dir DIR]
+    cestimate version
 
 The happy path for a new user is just three commands:
 
-    pip install openconstructionerp
-    openestimate init-db
-    openestimate serve
+    pip install construction-estimator-ai
+    cestimate init-db
+    cestimate serve
 
-`openestimate doctor` runs a set of pre-flight checks and prints OK /
+`cestimate doctor` runs a set of pre-flight checks and prints OK /
 WARNING / ERROR per check so you can diagnose install problems before
 opening a GitHub issue.
 """
@@ -47,18 +47,18 @@ def _stdout_supports_unicode() -> bool:
     enc = (getattr(sys.stdout, "encoding", "") or "").lower()
     return "utf" in enc
 
-DEFAULT_DATA_DIR = Path.home() / ".openestimate"
+DEFAULT_DATA_DIR = Path.home() / ".cestimate"
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8080
 MIN_PYTHON = (3, 12)
 
-DOCS_URL = "https://openconstructionerp.com/docs"
-TROUBLESHOOTING_URL = "https://openconstructionerp.com/docs#troubleshooting"
-ISSUES_URL = "https://github.com/datadrivenconstruction/OpenConstructionERP/issues"
+DOCS_URL = "https://constructionestimator.ai/docs"
+TROUBLESHOOTING_URL = "https://constructionestimator.ai/docs#troubleshooting"
+ISSUES_URL = "https://github.com/datadrivenconstruction/construction-estimator-ai/issues"
 COMMUNITY_URL = "https://t.me/datadrivenconstruction"
-GITHUB_URL = "https://github.com/datadrivenconstruction/OpenConstructionERP"
+GITHUB_URL = "https://github.com/datadrivenconstruction/construction-estimator-ai"
 
-logger = logging.getLogger("openestimate.cli")
+logger = logging.getLogger("cestimate.cli")
 
 
 # ── ANSI colors (amber accent #f0883e, disabled if no TTY or NO_COLOR) ────
@@ -121,12 +121,17 @@ def _bold(text: str) -> str:
 
 
 # ── Banner ────────────────────────────────────────────────────────────────
-_BANNER_ART = r"""  ___                  ____                _                   _   _
- / _ \ _ __   ___ _ _ / ___|___  _ __  ___| |_ _ _ _   _  ___ | |_(_) ___  _ _
-| | | | '_ \ / _ \ '_| |   / _ \| '_ \/ __| __| '_| | | |/ __|| __| |/ _ \| '_ \
-| |_| | |_) |  __/ | | |__| (_) | | | \__ \ |_| |  | |_| | (__ | |_| | (_) | | | |
- \___/| .__/ \___|_|  \____\___/|_| |_|___/\__|_|   \__,_|\___(_)__|_|\___/|_| |_|
-      |_|                                                             ERP"""
+_BANNER_ART = r"""
+   ____                _                   _   _
+  / ___|___  _ __  ___| |_ _ __ _   _  ___| |_(_) ___  _ __
+ | |   / _ \| '_ \/ __| __| '__| | | |/ __| __| |/ _ \| '_ \
+ | |__| (_) | | | \__ \ |_| |  | |_| | (__| |_| | (_) | | | |
+  \____\___/|_| |_|___/\__|_|   \__,_|\___|\__|_|\___/|_| |_|
+  _____ ____  _____ ___ __  __    _  _____ ___  ____       _    ___
+ | ____/ ___||_   _|_ _|  \/  |  / \|_   _/ _ \|  _ \     / \  |_ _|
+ |  _| \___ \  | |  | || |\/| | / _ \ | || | | | |_) |   / _ \  | |
+ | |___ ___) | | |  | || |  | |/ ___ \| || |_| |  _ <   / ___ \ | |
+ |_____|____/  |_| |___|_|  |_/_/   \_\_| \___/|_| \_\ /_/   \_|___|"""
 
 
 def print_startup_banner(
@@ -147,7 +152,7 @@ def print_startup_banner(
     print()
     print(_amber(_BANNER_ART))
     print()
-    print(f"  {_bold('OpenConstructionERP')} {_dim('v' + version)}")
+    print(f"  {_bold('Construction Estimator AI')} {_dim('v' + version)}")
     print(f"  {_dim('Open-source construction cost estimation platform')}")
     print()
     print(f"  {_bold('Open in your browser:')}  {_amber(url)}")
@@ -177,7 +182,7 @@ def _setup_env(data_dir: Path, host: str, port: int) -> None:
     (data_dir / "vectors").mkdir(exist_ok=True)
     (data_dir / "uploads").mkdir(exist_ok=True)
 
-    db_path = data_dir / "openestimate.db"
+    db_path = data_dir / "cestimate.db"
 
     os.environ.setdefault("DATABASE_URL", f"sqlite+aiosqlite:///{db_path}")
     os.environ.setdefault("DATABASE_SYNC_URL", f"sqlite:///{db_path}")
@@ -186,7 +191,7 @@ def _setup_env(data_dir: Path, host: str, port: int) -> None:
     os.environ.setdefault("APP_ENV", "development")
     os.environ.setdefault("APP_DEBUG", "false")
     os.environ.setdefault("ALLOWED_ORIGINS", f"http://{host}:{port}")
-    os.environ.setdefault("JWT_SECRET", "openestimate-local-dev-key")
+    os.environ.setdefault("JWT_SECRET", "cestimate-local-dev-key")
 
     # Desktop / CLI mode: serve frontend from the wheel
     os.environ["SERVE_FRONTEND"] = "true"
@@ -240,14 +245,14 @@ def check_package_installed() -> Check:
     try:
         from importlib.metadata import version as _v
 
-        v = _v("openconstructionerp")
-        return Check("Package installed", "ok", f"openconstructionerp v{v}")
+        v = _v("construction-estimator-ai")
+        return Check("Package installed", "ok", f"construction-estimator-ai v{v}")
     except Exception:
         return Check(
             "Package installed",
             "warn",
             "running from source checkout (not pip-installed)",
-            "For production use: pip install openconstructionerp",
+            "For production use: pip install construction-estimator-ai",
         )
 
 
@@ -263,7 +268,7 @@ def check_data_dir(data_dir: Path) -> Check:
             "Data directory",
             "error",
             f"cannot write to {data_dir}: {exc}",
-            f"Use --data-dir to pick a writable path, e.g. --data-dir {Path.home() / 'openestimate-data'}",
+            f"Use --data-dir to pick a writable path, e.g. --data-dir {Path.home() / 'cestimate-data'}",
         )
 
 
@@ -350,7 +355,7 @@ def check_core_tabular_deps() -> list[Check]:
 
     hint = (
         "Cost database import requires pandas + pyarrow. "
-        "Reinstall with: pip install --upgrade openconstructionerp"
+        "Reinstall with: pip install --upgrade construction-estimator-ai"
     )
     out: list[Check] = []
     for mod in ("pandas", "pyarrow"):
@@ -379,7 +384,7 @@ def check_ai_provider_keys() -> Check:
     no Python package to probe. Instead, look at the two places keys can
     live:
       1. Settings / environment variables (OPENAI_API_KEY, ANTHROPIC_API_KEY, ...)
-      2. ``~/.openestimate/config.json`` (CLI-managed overrides)
+      2. ``~/.cestimate/config.json`` (CLI-managed overrides)
 
     This only reports INFO-level WARN when none are set — AI is optional.
     """
@@ -448,7 +453,7 @@ def check_optional_extras() -> list[Check]:
                 "Vector search [vector]",
                 "warn",
                 "not installed (LanceDB semantic search disabled)",
-                "pip install 'openconstructionerp[vector]'",
+                "pip install 'construction-estimator-ai[vector]'",
             )
         )
 
@@ -464,7 +469,7 @@ def check_optional_extras() -> list[Check]:
                 "Semantic search [semantic]",
                 "warn",
                 "not installed (RAG / embedding search disabled)",
-                "pip install 'openconstructionerp[semantic]'",
+                "pip install 'construction-estimator-ai[semantic]'",
             )
         )
 
@@ -477,7 +482,7 @@ def check_optional_extras() -> list[Check]:
                 "PDF takeoff [cv]",
                 "warn",
                 "not installed (PDF takeoff disabled)",
-                "pip install 'openconstructionerp[cv]'",
+                "pip install 'construction-estimator-ai[cv]'",
             )
         )
 
@@ -514,7 +519,7 @@ def run_preflight(
 
 # ── Commands ──────────────────────────────────────────────────────────────
 def cmd_serve(args: argparse.Namespace) -> None:
-    """Start the OpenConstructionERP server."""
+    """Start the Construction Estimator AI server."""
     data_dir = Path(args.data_dir).expanduser().resolve()
     _setup_env(data_dir, args.host, args.port)
 
@@ -529,13 +534,13 @@ def cmd_serve(args: argparse.Namespace) -> None:
     ]
     blocking = [c for c in fatal_checks if c.status == "error"]
     if blocking:
-        print(_red(_bold(_u("Cannot start OpenConstructionERP \u2014 pre-flight checks failed:",
-                              "Cannot start OpenConstructionERP - pre-flight checks failed:"))))
+        print(_red(_bold(_u("Cannot start Construction Estimator AI \u2014 pre-flight checks failed:",
+                              "Cannot start Construction Estimator AI - pre-flight checks failed:"))))
         print()
         for c in fatal_checks:
             c.print()
         print()
-        print(_dim("Run 'openestimate doctor' for full diagnostics."))
+        print(_dim("Run 'cestimate doctor' for full diagnostics."))
         print(_dim(f"Troubleshooting: {TROUBLESHOOTING_URL}"))
         sys.exit(1)
 
@@ -596,7 +601,7 @@ def cmd_serve(args: argparse.Namespace) -> None:
         arrow = _u("\u2192", "->")
         if "address already in use" in str(exc).lower() or "10048" in str(exc):
             print(
-                _dim(f"  {arrow} Port {args.port} is already in use. Try: openestimate serve --port {args.port + 1}")
+                _dim(f"  {arrow} Port {args.port} is already in use. Try: cestimate serve --port {args.port + 1}")
             )
         else:
             print(_dim(f"  {arrow} See: {TROUBLESHOOTING_URL}"))
@@ -605,7 +610,7 @@ def cmd_serve(args: argparse.Namespace) -> None:
         arrow = _u("\u2192", "->")
         print()
         print(_red(_bold("Unexpected startup error:")) + f" {type(exc).__name__}: {exc}")
-        print(_dim(f"  {arrow} Run 'openestimate doctor' to diagnose."))
+        print(_dim(f"  {arrow} Run 'cestimate doctor' to diagnose."))
         print(_dim(f"  {arrow} Report this at: {ISSUES_URL}"))
         sys.exit(1)
 
@@ -613,7 +618,7 @@ def cmd_serve(args: argparse.Namespace) -> None:
 def cmd_init_db(args: argparse.Namespace) -> None:
     """Initialise data directory and create the SQLite database."""
     data_dir = Path(args.data_dir).expanduser().resolve()
-    db_path = data_dir / "openestimate.db"
+    db_path = data_dir / "cestimate.db"
     reset = bool(getattr(args, "reset", False))
 
     # Honour --reset BEFORE _setup_env touches the directory so the user
@@ -704,7 +709,7 @@ def cmd_init_db(args: argparse.Namespace) -> None:
         asyncio.run(_create())
     except Exception as exc:
         print(_red(f"Database initialisation failed: {exc}"))
-        print(_dim(f"  {_u('\u2192', '->')} Run 'openestimate doctor' for diagnostics."))
+        print(_dim(f"  {_u('\u2192', '->')} Run 'cestimate doctor' for diagnostics."))
         sys.exit(1)
 
     total = len(_module_names)
@@ -722,17 +727,17 @@ def cmd_init_db(args: argparse.Namespace) -> None:
                 "Schema may be incomplete. Reinstall the package or check the error above."
             )
         )
-        print(_dim(f"  {_u('\u2192', '->')} pip install --upgrade --force-reinstall openconstructionerp"))
-        print(_dim(f"  {_u('\u2192', '->')} Then run 'openestimate doctor' to verify."))
+        print(_dim(f"  {_u('\u2192', '->')} pip install --upgrade --force-reinstall construction-estimator-ai"))
+        print(_dim(f"  {_u('\u2192', '->')} Then run 'cestimate doctor' to verify."))
         sys.exit(1)
 
     print()
     print(_green(_bold("Ready.")))
-    print(f"  {_dim('Database:')} {data_dir / 'openestimate.db'}")
+    print(f"  {_dim('Database:')} {data_dir / 'cestimate.db'}")
     print(f"  {_dim('Vectors:')}  {data_dir / 'vectors'}")
     print(f"  {_dim('Uploads:')}  {data_dir / 'uploads'}")
     print()
-    print(f"Next: {_amber('openestimate serve')}")
+    print(f"Next: {_amber('cestimate serve')}")
 
 
 def cmd_doctor(args: argparse.Namespace) -> None:
@@ -740,7 +745,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
     data_dir = Path(args.data_dir).expanduser().resolve()
 
     print()
-    print(_bold(_u("OpenConstructionERP \u2014 doctor", "OpenConstructionERP - doctor")))
+    print(_bold(_u("Construction Estimator AI \u2014 doctor", "Construction Estimator AI - doctor")))
     print(_dim(f"Checking install at {data_dir}"))
     print()
 
@@ -755,17 +760,17 @@ def cmd_doctor(args: argparse.Namespace) -> None:
     if errors:
         print(_red(_bold(f"  {len(errors)} error(s)")) + _dim(f", {len(warns)} warning(s)"))
         print()
-        print(_dim("Fix the errors above, then run 'openestimate serve'."))
+        print(_dim("Fix the errors above, then run 'cestimate serve'."))
         print(_dim(f"Docs: {TROUBLESHOOTING_URL}"))
         sys.exit(1)
     elif warns:
         print(_yellow(_bold(f"  {len(warns)} warning(s)")) + _dim(_u(" \u2014 non-fatal, server will run", " - non-fatal, server will run")))
         print()
-        print(f"Run: {_amber('openestimate serve')}")
+        print(f"Run: {_amber('cestimate serve')}")
     else:
         print(_green(_bold("  All checks passed.")))
         print()
-        print(f"Run: {_amber('openestimate serve')}")
+        print(f"Run: {_amber('cestimate serve')}")
 
 
 def cmd_version(_args: argparse.Namespace) -> None:
@@ -773,7 +778,7 @@ def cmd_version(_args: argparse.Namespace) -> None:
     try:
         from importlib.metadata import version as _v
 
-        version = _v("openconstructionerp")
+        version = _v("construction-estimator-ai")
     except Exception:
         try:
             from app.config import Settings
@@ -782,19 +787,19 @@ def cmd_version(_args: argparse.Namespace) -> None:
         except Exception:
             version = "unknown"
 
-    print(f"OpenConstructionERP v{version}")
+    print(f"Construction Estimator AI v{version}")
     print(f"Python {sys.version.split()[0]} ({sys.platform})")
     print(f"Site-packages: {Path(sys.executable).parent}")
     print(f"Docs: {DOCS_URL}")
 
 
 def cmd_upgrade(args: argparse.Namespace) -> None:
-    """Pip-upgrade openconstructionerp inside *this* interpreter's environment.
+    """Pip-upgrade construction-estimator-ai inside *this* interpreter's environment.
 
     Issue #96: users who installed via the Windows installer get a launcher
     (``start.bat``) that points at a private venv under
-    ``%LOCALAPPDATA%\\OpenConstructionERP\\venv``. Running ``pip install
-    --upgrade openconstructionerp`` in any other shell upgrades the user's
+    ``%LOCALAPPDATA%\\Construction Estimator AI\\venv``. Running ``pip install
+    --upgrade construction-estimator-ai`` in any other shell upgrades the user's
     GLOBAL Python — the venv keeps its old wheel, and the launcher keeps
     reporting the old version even though pip claims success. This command
     avoids the trap by always invoking ``sys.executable -m pip`` so the
@@ -803,11 +808,11 @@ def cmd_upgrade(args: argparse.Namespace) -> None:
     import subprocess
 
     print()
-    print(_bold(_u("OpenConstructionERP \u2014 upgrade", "OpenConstructionERP - upgrade")))
+    print(_bold(_u("Construction Estimator AI \u2014 upgrade", "Construction Estimator AI - upgrade")))
 
-    target = "openconstructionerp"
+    target = "construction-estimator-ai"
     if args.version:
-        target = f"openconstructionerp=={args.version}"
+        target = f"construction-estimator-ai=={args.version}"
 
     print(_dim(f"Interpreter: {sys.executable}"))
     print(_dim(f"Installing:  {target}"))
@@ -823,13 +828,13 @@ def cmd_upgrade(args: argparse.Namespace) -> None:
     if result.returncode != 0:
         print()
         print(_red(_bold(f"  Upgrade failed (exit {result.returncode})")))
-        print(_dim("Try: python -m pip install --upgrade openconstructionerp"))
+        print(_dim("Try: python -m pip install --upgrade construction-estimator-ai"))
         sys.exit(result.returncode)
 
     new_version = _resolve_version()
     print()
     print(_green(_bold(f"  Upgraded to v{new_version}")))
-    print(_dim("Restart your launcher (start.bat / openconstructionerp serve) to pick it up."))
+    print(_dim("Restart your launcher (start.bat / construction-estimator-ai serve) to pick it up."))
 
 
 def _resolve_version() -> str:
@@ -837,7 +842,7 @@ def _resolve_version() -> str:
     try:
         from importlib.metadata import version as _v
 
-        return _v("openconstructionerp")
+        return _v("construction-estimator-ai")
     except Exception:
         try:
             from app.config import Settings
@@ -850,8 +855,8 @@ def _resolve_version() -> str:
 def print_welcome(*, next_command_hint: bool = True) -> None:
     """Fast, zero-network welcome screen.
 
-    Shown on the first bare ``openestimate`` invocation and when the
-    user runs ``openestimate welcome`` explicitly. Tells them what the
+    Shown on the first bare ``cestimate`` invocation and when the
+    user runs ``cestimate welcome`` explicitly. Tells them what the
     package does, the three commands that matter, and where to ask
     questions when something goes wrong.
     """
@@ -859,13 +864,13 @@ def print_welcome(*, next_command_hint: bool = True) -> None:
     print()
     print(_amber(_BANNER_ART))
     print()
-    print(f"  {_bold('OpenConstructionERP')} {_dim('v' + version)}")
+    print(f"  {_bold('Construction Estimator AI')} {_dim('v' + version)}")
     print(f"  {_dim('Open-source construction cost estimation platform')}")
     print()
     print(f"  {_bold('Three commands get you running:')}")
-    print(f"    {_amber('openestimate init-db')}   {_dim('# one-time, creates ~/.openestimate/')}")
-    print(f"    {_amber('openestimate serve')}     {_dim('# start the server (Ctrl+C to stop)')}")
-    print(f"    {_amber('openestimate doctor')}    {_dim('# health check if something looks wrong')}")
+    print(f"    {_amber('cestimate init-db')}   {_dim('# one-time, creates ~/.cestimate/')}")
+    print(f"    {_amber('cestimate serve')}     {_dim('# start the server (Ctrl+C to stop)')}")
+    print(f"    {_amber('cestimate doctor')}    {_dim('# health check if something looks wrong')}")
     print()
     print(f"  {_bold('After serve, open:')} {_amber('http://127.0.0.1:8080')}")
     print(f"  {_dim('Demo login:')} demo@openestimator.io / DemoPass1234!")
@@ -877,7 +882,7 @@ def print_welcome(*, next_command_hint: bool = True) -> None:
     print(f"    {_dim('Community:')} {COMMUNITY_URL} {_dim('(Telegram)')}")
     print()
     if next_command_hint:
-        print(f"  {_dim('Tip:')} run {_amber('openestimate')} again and it will start the server for you.")
+        print(f"  {_dim('Tip:')} run {_amber('cestimate')} again and it will start the server for you.")
         print()
 
 
@@ -968,12 +973,12 @@ def _add_common_server_args(p: argparse.ArgumentParser) -> None:
 def main() -> None:
     """CLI entry point."""
     parser = argparse.ArgumentParser(
-        prog="openestimate",
+        prog="cestimate",
         description=(
-            "OpenConstructionERP — open-source construction cost estimation platform.\n\n"
+            "Construction Estimator AI — open-source construction cost estimation platform.\n\n"
             "Quick start:\n"
-            "    openestimate init-db\n"
-            "    openestimate serve\n"
+            "    cestimate init-db\n"
+            "    cestimate serve\n"
             "\n"
             "Then open http://localhost:8080 — log in with demo@openestimator.io / DemoPass1234!"
         ),
@@ -982,7 +987,7 @@ def main() -> None:
     subparsers = parser.add_subparsers(dest="command")
 
     # serve
-    serve_p = subparsers.add_parser("serve", help="Start the OpenConstructionERP server")
+    serve_p = subparsers.add_parser("serve", help="Start the Construction Estimator AI server")
     _add_common_server_args(serve_p)
     serve_p.add_argument("--open", action="store_true", help="Open browser after startup")
     serve_p.add_argument("--quiet", action="store_true", help="Suppress banner and info logs")
@@ -1000,7 +1005,7 @@ def main() -> None:
     init_db_p.add_argument(
         "--reset",
         action="store_true",
-        help="Delete the existing openestimate.db (and -shm/-wal) before init",
+        help="Delete the existing cestimate.db (and -shm/-wal) before init",
     )
     # Legacy alias — same args, same handler.
     init_p = subparsers.add_parser("init", help="Alias for init-db")
@@ -1012,7 +1017,7 @@ def main() -> None:
     init_p.add_argument(
         "--reset",
         action="store_true",
-        help="Delete the existing openestimate.db (and -shm/-wal) before init",
+        help="Delete the existing cestimate.db (and -shm/-wal) before init",
     )
 
     # doctor
@@ -1025,7 +1030,7 @@ def main() -> None:
     # upgrade — pip-upgrade in *this* interpreter's env (Issue #96)
     upgrade_p = subparsers.add_parser(
         "upgrade",
-        help="Upgrade openconstructionerp in the same env this command runs in",
+        help="Upgrade construction-estimator-ai in the same env this command runs in",
     )
     upgrade_p.add_argument(
         "--version",
@@ -1069,14 +1074,14 @@ def main() -> None:
     elif args.command in ("welcome", "hello"):
         cmd_welcome(args)
     elif args.command is None:
-        # Default behaviour for bare ``openestimate`` / ``openconstructionerp``:
+        # Default behaviour for bare ``cestimate`` / ``construction-estimator-ai``:
         # * First run (no data dir yet) — show the welcome screen and an
         #   interactive "open in browser?" prompt so the user sees the URL,
         #   community link, and three-command quick start BEFORE uvicorn
         #   eats the terminal for 30 s of startup.
         # * Subsequent runs — jump straight to serve (they already know).
         data_dir = Path(DEFAULT_DATA_DIR)
-        first_run = not data_dir.exists() or not (data_dir / "openestimate.db").exists()
+        first_run = not data_dir.exists() or not (data_dir / "cestimate.db").exists()
         args.host = DEFAULT_HOST
         args.port = DEFAULT_PORT
         args.data_dir = str(DEFAULT_DATA_DIR)

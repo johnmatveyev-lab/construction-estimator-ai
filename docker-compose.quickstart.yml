@@ -1,4 +1,4 @@
-# OpenConstructionERP — Quickstart Docker Compose
+# Construction Estimator AI — Quickstart Docker Compose
 #
 # ⚠️  EVALUATION / LOCAL-DEMO ONLY — NOT FOR PRODUCTION
 #
@@ -22,8 +22,8 @@
 #   - Accessible at http://localhost:8080
 #
 # For evaluation with SQLite (no PostgreSQL):
-#   docker run -d -p 8080:8080 -v oe_data:/data openconstructionerp
-#   (Build first: docker build -t openconstructionerp -f deploy/docker/Dockerfile.unified .)
+#   docker run -d -p 8080:8080 -v oe_data:/data construction-estimator-ai
+#   (Build first: docker build -t construction-estimator-ai -f deploy/docker/Dockerfile.unified .)
 
 services:
   postgres:
@@ -32,11 +32,11 @@ services:
     environment:
       POSTGRES_USER: oe
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set — generate with: openssl rand -base64 24}
-      POSTGRES_DB: openestimate
+      POSTGRES_DB: cestimate
     volumes:
       - pg_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U oe -d openestimate"]
+      test: ["CMD-SHELL", "pg_isready -U oe -d cestimate"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -55,8 +55,8 @@ services:
       - "8080:8080"
     environment:
       # Override SQLite default with PostgreSQL
-      DATABASE_URL: postgresql+asyncpg://oe:${POSTGRES_PASSWORD}@postgres:5432/openestimate
-      DATABASE_SYNC_URL: postgresql://oe:${POSTGRES_PASSWORD}@postgres:5432/openestimate
+      DATABASE_URL: postgresql+asyncpg://oe:${POSTGRES_PASSWORD}@postgres:5432/cestimate
+      DATABASE_SYNC_URL: postgresql://oe:${POSTGRES_PASSWORD}@postgres:5432/cestimate
       # Security — required, no default. Compose fails fast if blank.
       JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set — generate with: openssl rand -hex 32}
       # Frontend serving

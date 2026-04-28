@@ -23,11 +23,11 @@ class TestSettingsDefaults:
         )
 
     def test_app_name_default(self, settings):
-        assert settings.app_name == "OpenConstructionERP"
+        assert settings.app_name == "Construction Estimator AI"
 
     def test_app_version_default(self, settings):
         # app_version is read from installed package metadata via
-        # importlib.metadata.version("openconstructionerp"), so the
+        # importlib.metadata.version("construction-estimator-ai"), so the
         # exact value depends on what's currently installed. Just
         # verify it's populated and looks like a semver-shaped string.
         import re
@@ -63,7 +63,7 @@ class TestSettingsDefaults:
         assert settings.database_echo is False
 
     def test_s3_bucket_default(self, settings):
-        assert settings.s3_bucket == "openestimate"
+        assert settings.s3_bucket == "cestimate"
 
     def test_default_validation_rule_sets(self, settings):
         assert settings.default_validation_rule_sets == ["boq_quality"]
@@ -150,13 +150,13 @@ class TestComputedFields:
         monkeypatch.setenv("DATABASE_SYNC_URL", "sqlite:///./test.db")
         s = Settings(
             _env_file=None,
-            allowed_origins="http://localhost:5173, https://app.openestimate.io",
+            allowed_origins="http://localhost:5173, https://app.cestimate.io",
             database_url="sqlite+aiosqlite:///./test.db",
             database_sync_url="sqlite:///./test.db",
         )
         assert s.cors_origins == [
             "http://localhost:5173",
-            "https://app.openestimate.io",
+            "https://app.cestimate.io",
         ]
 
     def test_cors_origins_strips_whitespace(self, monkeypatch):

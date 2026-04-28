@@ -8,7 +8,7 @@ DOCKER_COMPOSE = docker compose
 # ─── Help ───────────────────────────────────────────────────────────────────
 help: ## Show this help
 	@echo ""
-	@echo "  OpenConstructionERP — Construction Cost Estimation Platform"
+	@echo "  Construction Estimator AI — Construction Cost Estimation Platform"
 	@echo "  ─────────────────────────────────────────────────────────────"
 	@echo ""
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | \
@@ -35,7 +35,7 @@ dev-frontend: ## Start frontend dev server
 	cd $(FRONTEND_DIR) && npm run dev
 
 dev: ## Show how to start dev (cross-platform: two terminals)
-	@echo "OpenConstructionERP local dev needs two terminals (cross-platform safe):"
+	@echo "Construction Estimator AI local dev needs two terminals (cross-platform safe):"
 	@echo "  Terminal 1:  make dev-backend   (http://localhost:8000)"
 	@echo "  Terminal 2:  make dev-frontend  (http://localhost:5173)"
 	@echo ""
@@ -45,7 +45,7 @@ dev: ## Show how to start dev (cross-platform: two terminals)
 # Does NOT work in Windows cmd.exe or MSYS2 make — use `make dev-backend`
 # and `make dev-frontend` in two terminals instead.
 dev-unix: infra ## Start backend (background) + frontend — POSIX shells only
-	@echo "Starting OpenConstructionERP (POSIX dev)..."
+	@echo "Starting Construction Estimator AI (POSIX dev)..."
 	@echo "  Backend:  http://localhost:8000"
 	@echo "  Frontend: http://localhost:5173"
 	@echo ""
@@ -97,8 +97,8 @@ seed: ## Load seed data (cost catalog). Demo projects are auto-created on first 
 	cd $(BACKEND_DIR) && python -m app.scripts.seed_catalog
 
 db-reset: ## Drop and recreate database (DESTRUCTIVE)
-	$(DOCKER_COMPOSE) exec postgres psql -U oe -c "DROP DATABASE IF EXISTS openestimate;"
-	$(DOCKER_COMPOSE) exec postgres psql -U oe -c "CREATE DATABASE openestimate;"
+	$(DOCKER_COMPOSE) exec postgres psql -U oe -c "DROP DATABASE IF EXISTS cestimate;"
+	$(DOCKER_COMPOSE) exec postgres psql -U oe -c "CREATE DATABASE cestimate;"
 	$(MAKE) migrate
 	$(MAKE) seed
 
@@ -133,12 +133,12 @@ quickstart-reset: ## Reset quickstart (delete data)
 
 # ─── Build & Deploy ────────────────────────────────────────────────────────
 build: ## Build all Docker images
-	docker build -t openestimate:latest -f deploy/docker/Dockerfile.unified .
-	docker build -t openestimate-backend:latest -f deploy/docker/Dockerfile.backend .
-	docker build -t openestimate-frontend:latest -f deploy/docker/Dockerfile.frontend .
+	docker build -t cestimate:latest -f deploy/docker/Dockerfile.unified .
+	docker build -t cestimate-backend:latest -f deploy/docker/Dockerfile.backend .
+	docker build -t cestimate-frontend:latest -f deploy/docker/Dockerfile.frontend .
 
 build-unified: ## Build single all-in-one Docker image
-	docker build -t openestimate:latest -f deploy/docker/Dockerfile.unified .
+	docker build -t cestimate:latest -f deploy/docker/Dockerfile.unified .
 
 build-wheel: ## Build Python wheel (pip installable)
 	cd $(FRONTEND_DIR) && npm ci && npm run build

@@ -1801,7 +1801,7 @@ export function DashboardPage() {
       <div className="flex flex-col sm:flex-row sm:items-center gap-3">
         {/* Open-source badge */}
         <a
-          href="https://github.com/datadrivenconstruction/OpenConstructionERP"
+          href="https://github.com/datadrivenconstruction/construction-estimator-ai"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-oe-blue/8 via-violet-500/8 to-emerald-500/8 border border-oe-blue/15 py-1.5 px-3 hover:shadow-md hover:border-oe-blue/30 transition-all animate-stagger-in shrink-0"

@@ -1,4 +1,4 @@
-# OpenConstructionERP — BUGS (Part 3)
+# Construction Estimator AI — BUGS (Part 3)
 
 **Дата:** 2026-04-18
 **Версия:** 1.9.0 · commit `767b38f232596cfb191f9790ce2053ab5108a7d4`
@@ -73,7 +73,7 @@ curl -s -H "Authorization: Bearer $TOK" \
 - Региональные defaults (currency, tax rate, work calendar, holiday list) не могут быть автоматически определены → UI при выборе региона не заполняет правильные значения.
 - Отсутствует основа для `project.region` — в проекте DACH/Europe/Middle East как литералы, не связаны с ISO кодами.
 
-**Fix:** запустить seed-скрипт стран (должен быть в `backend/app/scripts/seed.py` или миграциях). Либо добавить `openestimate seed --countries` команду.
+**Fix:** запустить seed-скрипт стран (должен быть в `backend/app/scripts/seed.py` или миграциях). Либо добавить `cestimate seed --countries` команду.
 
 **Trace:** `qa_output/logs/pytest-p3.log` (test_78_locale_formatting.py::test_countries_list)
 

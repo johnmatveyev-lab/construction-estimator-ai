@@ -1,8 +1,8 @@
 # Modules — Developer Guide
 
-How to build, install, and publish modules for OpenConstructionERP.
+How to build, install, and publish modules for Construction Estimator AI.
 
-OpenConstructionERP is modular by design: every business feature (BOQ, BIM,
+Construction Estimator AI is modular by design: every business feature (BOQ, BIM,
 Takeoff, Schedule, CDE, regional BOQ packs…) is a self-contained module that
 can be enabled, disabled, installed, or replaced without touching the core.
 
@@ -157,7 +157,7 @@ Two supported paths:
 **Zip install** (recommended for distribution):
 
 ```bash
-openestimate module install path/to/my-module-1.0.0.zip
+cestimate module install path/to/my-module-1.0.0.zip
 ```
 
 **Manual install** (development):

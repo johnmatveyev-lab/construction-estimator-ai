@@ -12,11 +12,11 @@ Usage::
     #    S3_ENDPOINT=http://localhost:9000      (or AWS/B2/DO endpoint)
     #    S3_ACCESS_KEY=...
     #    S3_SECRET_KEY=...
-    #    S3_BUCKET=openestimate
+    #    S3_BUCKET=cestimate
     #    S3_REGION=us-east-1
     #
     # 2. Install the optional dependency
-    #    pip install 'openconstructionerp[s3]'
+    #    pip install 'construction-estimator-ai[s3]'
     #
     # 3. Run the migration (from the backend/ directory)
     #    python scripts/migrate_bim_to_s3.py

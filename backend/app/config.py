@@ -44,7 +44,7 @@ def _detect_version() -> str:
     ``0.0.0+local`` sentinel if even that lookup fails.
     """
     try:
-        return _pkg_version("openconstructionerp")
+        return _pkg_version("construction-estimator-ai")
     except PackageNotFoundError:
         return _read_pyproject_version() or "0.0.0+local"
 
@@ -67,7 +67,7 @@ def _find_env_file() -> list[str]:
 
 
 class Settings(BaseSettings):
-    """OpenConstructionERP application settings."""
+    """Construction Estimator AI application settings."""
 
     model_config = SettingsConfigDict(
         env_file=_find_env_file() or ".env",
@@ -77,7 +77,7 @@ class Settings(BaseSettings):
     )
 
     # ── App ──────────────────────────────────────────────────────────────
-    app_name: str = "OpenConstructionERP"
+    app_name: str = "Construction Estimator AI"
     app_version: str = Field(default_factory=_detect_version)
     app_env: Literal["development", "staging", "production"] = "development"
     app_debug: bool = True
@@ -87,8 +87,8 @@ class Settings(BaseSettings):
     # ── Database ─────────────────────────────────────────────────────────
     # Default: SQLite (zero config, works out of the box)
     # For production: set DATABASE_URL=postgresql+asyncpg://user:pass@host/db
-    database_url: str = "sqlite+aiosqlite:///./openestimate.db"
-    database_sync_url: str = "sqlite:///./openestimate.db"
+    database_url: str = "sqlite+aiosqlite:///./cestimate.db"
+    database_sync_url: str = "sqlite:///./cestimate.db"
     database_pool_size: int = 24
     database_max_overflow: int = 10
     database_echo: bool = False
@@ -105,11 +105,11 @@ class Settings(BaseSettings):
     s3_endpoint: str = "http://localhost:9000"
     s3_access_key: str = ""
     s3_secret_key: str = ""
-    s3_bucket: str = "openestimate"
+    s3_bucket: str = "cestimate"
     s3_region: str = "us-east-1"
 
     # ── Auth ─────────────────────────────────────────────────────────────
-    jwt_secret: str = "openestimate-local-dev-key"
+    jwt_secret: str = "cestimate-local-dev-key"
     jwt_algorithm: str = "HS256"
     jwt_expire_minutes: int = 60
     jwt_refresh_expire_days: int = 30
@@ -200,7 +200,7 @@ class Settings(BaseSettings):
     smtp_port: int = 587
     smtp_user: str = ""
     smtp_password: str = ""
-    smtp_from: str = "notifications@openconstructionerp.com"
+    smtp_from: str = "notifications@constructionestimator.ai"
     smtp_tls: bool = True
     # Public URL used to build password-reset and notification links.
     # Falls back to the first CORS origin so dev installs work without
@@ -241,7 +241,7 @@ class Settings(BaseSettings):
     @computed_field  # type: ignore[prop-decorator]
     @property
     def jwt_secret_is_default(self) -> bool:
-        return self.jwt_secret == "openestimate-local-dev-key"
+        return self.jwt_secret == "cestimate-local-dev-key"
 
     @computed_field  # type: ignore[prop-decorator]
     @property

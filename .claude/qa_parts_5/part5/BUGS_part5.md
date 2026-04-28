@@ -1,4 +1,4 @@
-# OpenConstructionERP — BUGS (Part 5)
+# Construction Estimator AI — BUGS (Part 5)
 
 **Дата:** 2026-04-18
 **Версия:** 1.9.0 · commit `767b38f232596cfb191f9790ce2053ab5108a7d4`
@@ -58,7 +58,7 @@ curl -X DELETE -H "Authorization: Bearer $TOK_ESTIMATOR" \
 # → 200 / 204: database wiped
 ```
 
-**Impact:** Разрушение core seed data. Любой estimator user без single-privilege check может стереть 55K cost items. Восстановление — только через `openestimate seed --cwicr` или reseed.
+**Impact:** Разрушение core seed data. Любой estimator user без single-privilege check может стереть 55K cost items. Восстановление — только через `cestimate seed --cwicr` или reseed.
 
 **Fix:** `@require_role("admin")` на этом DELETE endpoint. Или вообще убрать exposure — cost DB clear должен быть CLI operation, не HTTP.
 

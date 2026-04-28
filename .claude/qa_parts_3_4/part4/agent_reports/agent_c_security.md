@@ -1,6 +1,6 @@
 # Part 4 / Agent C — Deep Security Audit
 
-Target: OpenConstructionERP V4 on `http://127.0.0.1:8080` (dev install).
+Target: Construction Estimator AI V4 on `http://127.0.0.1:8080` (dev install).
 Test file: `qa_output/generated_tests/test_p4_agent_c_security_deep.py`.
 Run: `pytest -v --tb=short -p no:cacheprovider`.
 
@@ -111,7 +111,7 @@ except `http`/`https` at the schema layer — same for `WebhookUpdate`.
 ### [SECURITY-CRITICAL] F-03: JWT forgery via default dev secret (HS256)
 
 *Test:* `test_06_jwt_forgery_default_secret_grants_admin` — **FAIL**
-*Source:* `backend/app/config.py:70` — `jwt_secret: str = "openestimate-local-dev-key"`
+*Source:* `backend/app/config.py:70` — `jwt_secret: str = "cestimate-local-dev-key"`
 (only 26 bytes; PyJWT warns it's below the 32-byte RFC 7518 minimum for HS256).
 *Source:* `backend/app/dependencies.py:73-77` — `jwt.decode(token, settings.jwt_secret, algorithms=[settings.jwt_algorithm])`.
 *Source:* `backend/app/dependencies.py:198` — `RequirePermission.__call__` **trusts the `role` claim directly** (`if role == "admin": return` bypass).
@@ -131,7 +131,7 @@ now = int(time.time())
 forged = jwt.encode(
     {"sub": sub, "email": "estimator@openestimator.io", "role": "admin",
      "permissions": ["admin"], "iat": now, "exp": now+3600, "type": "access"},
-    "openestimate-local-dev-key", algorithm="HS256",
+    "cestimate-local-dev-key", algorithm="HS256",
 )
 # Now the "estimator" lists all users — admin access granted
 assert httpx.get("http://127.0.0.1:8080/api/v1/users/",
@@ -156,7 +156,7 @@ self-issued `role` / `permissions` claims is fragile).
 
 **Fix hint:**
 1. **Block app startup** (raise at import time) if `jwt_secret ==
-   "openestimate-local-dev-key"` AND `app_env != "development"`. The
+   "cestimate-local-dev-key"` AND `app_env != "development"`. The
    `jwt_secret_is_default` computed property at `config.py:161` already
    detects this — just wire it to a hard failure in `main.create_app()` for
    non-dev envs.

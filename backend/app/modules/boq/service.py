@@ -1,4 +1,4 @@
-# OpenConstructionERP — DataDrivenConstruction (DDC)
+# Construction Estimator AI — DataDrivenConstruction (DDC)
 # CWICR Cost Database Engine · BOQ Module
 # Copyright (c) 2026 Artem Boiko / DataDrivenConstruction
 # AGPL-3.0 License · DDC-CWICR-OE-2026

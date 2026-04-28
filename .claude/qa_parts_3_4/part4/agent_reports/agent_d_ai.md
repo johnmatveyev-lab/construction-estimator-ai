@@ -1,6 +1,6 @@
 # Agent D — AI Module Audit
 
-Target: `C:/Users/Artem/OpenConstructionERP/backend/app/modules/ai/`
+Target: `C:/Users/Artem/Construction Estimator AI/backend/app/modules/ai/`
 Server: http://127.0.0.1:8080  (no API keys configured)
 Tests:  `qa_output/generated_tests/test_p4_agent_d_ai.py` — **24 passed in 12.14s**
 
@@ -124,7 +124,7 @@ Severity legend:  **H** = High / security, data, or reliability risk.  **M** = M
 
 ## 3. What's Well-Architected (positive notes)
 
-- **Encryption-at-rest is present** (`app/core/crypto.py` + `service.py:278-287`) — better than the README implies; keys are never stored in plaintext JSON or `~/.openestimate/config.json`.
+- **Encryption-at-rest is present** (`app/core/crypto.py` + `service.py:278-287`) — better than the README implies; keys are never stored in plaintext JSON or `~/.cestimate/config.json`.
 - **Masked GET response** — `AISettingsResponse` returns only `*_api_key_set` booleans; verified by `test_ai_settings_response_contains_no_fernet_tokens`.
 - **Per-user rate limit** — `check_ai_rate_limit` is correctly wired into `/quick-estimate/`, `/photo-estimate/`, `/file-estimate/` (router.py:204, 242, 315) with `X-RateLimit-Remaining` header exposed.
 - **Job-level audit** — every AI call creates an `AIEstimateJob` row with `tokens_used`, `duration_ms`, `model_used`, full `result`, and an `error_message` on failure. Suitable for liability review.

@@ -1,4 +1,4 @@
-# OpenConstructionERP — ENHANCEMENTS (Part 3)
+# Construction Estimator AI — ENHANCEMENTS (Part 3)
 
 **Дата:** 2026-04-18
 **Предыдущие части:**
@@ -20,7 +20,7 @@
 **Наблюдение:** `/api/v1/i18n_foundation/countries/` и `tax-configs/by-country/*` возвращают 0 записей (BUG-032, BUG-035).
 **Предложение:** запустить seed pipeline для ISO 3166-1 countries (249 штук) + tax rates для ключевых 50 юрисдикций:
 ```bash
-openestimate seed --countries --tax-configs
+cestimate seed --countries --tax-configs
 ```
 Данные можно взять из открытых источников: Wikipedia ISO 3166-1, Eurostat VAT rates, Tax Foundation US sales tax.
 **Зачем:** без этого `region` в projects — строка без значения. UI не может автоматически заполнять currency / VAT rate / work calendar при выборе страны.

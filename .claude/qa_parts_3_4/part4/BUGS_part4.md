@@ -1,4 +1,4 @@
-# OpenConstructionERP — BUGS (Part 4)
+# Construction Estimator AI — BUGS (Part 4)
 
 **Дата:** 2026-04-18
 **Версия:** 1.9.0 · commit `767b38f232596cfb191f9790ce2053ab5108a7d4`
@@ -87,7 +87,7 @@ Sibling BUG-040. Сейчас httpx отвергает `file://` на доста
 **Заголовок:** JWT forgery через default dev secret + self-asserted role=admin в claims.
 
 **Source:**
-- `backend/app/config.py:70` — `jwt_secret: str = "openestimate-local-dev-key"` (26 байт, ниже RFC 7518 32-byte min для HS256)
+- `backend/app/config.py:70` — `jwt_secret: str = "cestimate-local-dev-key"` (26 байт, ниже RFC 7518 32-byte min для HS256)
 - `backend/app/dependencies.py:198` — `RequirePermission` **доверяет `role` claim напрямую** (if role == "admin": return bypass)
 
 **Репро (как estimator):**
@@ -101,7 +101,7 @@ forged = jwt.encode({
     "role": "admin",  # ← upgrade!
     "permissions": ["admin"], "iat": int(time.time()), "exp": int(time.time())+3600,
     "type": "access",
-}, "openestimate-local-dev-key", algorithm="HS256")
+}, "cestimate-local-dev-key", algorithm="HS256")
 assert httpx.get(".../users/", headers={"Authorization": f"Bearer {forged}"}).status_code == 200  # admin access
 ```
 
@@ -112,7 +112,7 @@ assert httpx.get(".../users/", headers={"Authorization": f"Bearer {forged}"}).st
 - Every default deployment = catastrophic exposure.
 
 **Fix:**
-1. **Fail startup** если `jwt_secret == "openestimate-local-dev-key"` AND `app_env != "development"`. Property `jwt_secret_is_default` уже есть на `config.py:161` — wire up к `main.create_app()`.
+1. **Fail startup** если `jwt_secret == "cestimate-local-dev-key"` AND `app_env != "development"`. Property `jwt_secret_is_default` уже есть на `config.py:161` — wire up к `main.create_app()`.
 2. Generate random secret при первом boot.
 3. Require `JWT_SECRET` ≥ 32 bytes.
 4. **Stop trusting self-asserted `role` / `permissions` claims.** Re-hydrate из БД по `sub` на каждом запросе (`User.role`). Пользователь уже загружается в `get_current_user_payload` для `password_changed_at` — cost zero.

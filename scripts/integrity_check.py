@@ -34,7 +34,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 # a fixed UUID5 seed so the value is reproducible across rebuilds.
 # A drift here usually means someone hand-edited the constant.
 _EXPECTED_NAMESPACE = str(
-    uuid.uuid5(uuid.NAMESPACE_URL, "datadrivenconstruction.io/openconstructionerp")
+    uuid.uuid5(uuid.NAMESPACE_URL, "datadrivenconstruction.io/construction-estimator-ai")
 )
 
 
@@ -70,7 +70,7 @@ def _expected_build_tag(file_relpath: str) -> str:
     this function can recompute the tags too — but doing so requires
     them to know that the values exist in the first place.
     """
-    seed = "datadrivenconstruction.io|openestimate|provenance|2026"
+    seed = "datadrivenconstruction.io|cestimate|provenance|2026"
     return hashlib.sha256(f"{seed}|{file_relpath}".encode()).hexdigest()[:16]
 
 
@@ -153,7 +153,7 @@ def main(argv: list[str]) -> int:
     # Verify the seed-hash of this script matches the expected value.
     # If it does not, the script itself has been tampered with.
     seed_check = hashlib.sha256(
-        b"datadrivenconstruction.io|openestimate|provenance|2026"
+        b"datadrivenconstruction.io|cestimate|provenance|2026"
     ).hexdigest()
     if seed_check != _SEED_HASH:
         print(

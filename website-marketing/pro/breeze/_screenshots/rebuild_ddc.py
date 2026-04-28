@@ -130,8 +130,8 @@ GH_REPOS = [
         ["LLM", "Python"],
     ),
     (
-        "OpenConstructionERP",
-        "https://github.com/datadrivenconstruction/OpenConstructionERP",
+        "Construction Estimator AI",
+        "https://github.com/datadrivenconstruction/construction-estimator-ai",
         "This product, in source. AGPL-3.0 platform with BOQ, takeoff, validation, 18+ modules and 21 languages baked in.",
         ["AGPL-3.0", "this repo"],
     ),

@@ -1,4 +1,4 @@
-# DDC-CWICR-OE: DataDrivenConstruction · OpenConstructionERP
+# DDC-CWICR-OE: DataDrivenConstruction · Construction Estimator AI
 # Copyright (c) 2026 Artem Boiko / DataDrivenConstruction
 """HTTP + service integration tests for the EAC engine API (task #221).
 

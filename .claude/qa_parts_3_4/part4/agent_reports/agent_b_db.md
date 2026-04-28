@@ -1,8 +1,8 @@
 # Agent B — DB Schema / SQLAlchemy Models Audit
 
-**Target:** OpenConstructionERP (a.k.a. OpenEstimate) backend
+**Target:** Construction Estimator AI (a.k.a. OpenEstimate) backend
 **Scope:** `backend/app/modules/*/models.py` + live SQLite DB at
-`C:/Users/Artem/.openestimate/openestimate.db`
+`C:/Users/Artem/.cestimate/cestimate.db`
 **Migrations:** `backend/alembic/versions/` (8 revisions; single `alembic`
 folder — no per-module migration dirs yet)
 **Base class:** `backend/app/database.py` — provides `id` (GUID PK),

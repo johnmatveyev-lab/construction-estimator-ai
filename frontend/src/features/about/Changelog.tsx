@@ -29,7 +29,7 @@ const CHANGELOG: ChangelogEntry[] = [
       'Add: Delete / Backspace keyboard shortcut to remove the selected measurement (matches CAD/design tool convention)',
       'Fix: Makefile `make seed` and `make db-reset` no longer fail with ModuleNotFoundError — pointed at the actual seed_demo_showcase script',
       'Fix: requirements.txt win32_setctime now has sys_platform marker — pip install on Linux/macOS no longer aborts',
-      'Verified: prod E2E confirms Next button advances 1/31 → 2/31 → 7/31 (no 0/31 regression) on https://openconstructionerp.com',
+      'Verified: prod E2E confirms Next button advances 1/31 → 2/31 → 7/31 (no 0/31 regression) on https://construction-estimator-ai.com',
     ],
   },
   {
@@ -52,7 +52,7 @@ const CHANGELOG: ChangelogEntry[] = [
       'Email: pluggable EmailBackend abstraction — backends: console / smtp / noop / memory; POST /auth/forgot-password now actually delivers the reset link',
       'Security: Contact.tenant_id column + idempotent backfill from created_by; list / stats / list_by_company scope via tenant_id with legacy-row fallback',
       'Observability: cache error logging — removed four except: pass blocks in RedisCache get/set/delete; rate-limited dedup (60 s window)',
-      'Onboarding: `openestimate welcome` command + first-run detection + interactive "Open in browser now? [O/n]" prompt',
+      'Onboarding: `cestimate welcome` command + first-run detection + interactive "Open in browser now? [O/n]" prompt',
       'Tests: +49 new unit tests (email / contacts / cache); 1373 / 1373 green',
     ],
   },
@@ -713,7 +713,7 @@ const CHANGELOG: ChangelogEntry[] = [
       'Fix: PostgreSQL quickstart creates tables on first start',
       'Fix: BIM camera fit, filters work for RVT exports',
       'New: BIM 6-step upload progress bar',
-      'New: openestimate doctor + init-db CLI commands',
+      'New: cestimate doctor + init-db CLI commands',
     ],
   },
   {

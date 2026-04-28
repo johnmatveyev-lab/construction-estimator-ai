@@ -1,7 +1,7 @@
 [project]
-name = "openconstructionerp"
+name = "construction-estimator-ai"
 version = "2.6.17"
-description = "Open-source construction cost estimation — BOQ, 4D/5D, AI, CAD/BIM takeoff. After install, run: openestimate"
+description = "Open-source construction cost estimation — BOQ, 4D/5D, AI, CAD/BIM takeoff. After install, run: cestimate"
 license = "AGPL-3.0-or-later"
 requires-python = ">=3.12"
 authors = [
@@ -85,15 +85,15 @@ dependencies = [
 ]
 
 [project.scripts]
-openestimate = "app.cli:main"
-openconstructionerp = "app.cli:main"
+cestimate = "app.cli:main"
+construction-estimator-ai = "app.cli:main"
 
 [project.urls]
 Homepage = "https://datadrivenconstruction.io/erp"
-Documentation = "https://openconstructionerp.com/docs"
-Repository = "https://github.com/datadrivenconstruction/OpenConstructionERP"
-Issues = "https://github.com/datadrivenconstruction/OpenConstructionERP/issues"
-Changelog = "https://github.com/datadrivenconstruction/OpenConstructionERP/blob/main/CHANGELOG.md"
+Documentation = "https://constructionestimator.ai/docs"
+Repository = "https://github.com/datadrivenconstruction/construction-estimator-ai"
+Issues = "https://github.com/datadrivenconstruction/construction-estimator-ai/issues"
+Changelog = "https://github.com/datadrivenconstruction/construction-estimator-ai/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 # PostgreSQL + Redis + S3 for production deployments
@@ -116,15 +116,15 @@ vector = [
 # NOT listed here. `app/modules/ai/ai_client.py` calls those providers'
 # REST APIs directly via `httpx`, so the vendor SDKs would just be ~800 MB
 # of dead wheels on the user's disk. API keys live in the database and
-# `~/.openestimate/config.json`, not in SDK clients.
+# `~/.cestimate/config.json`, not in SDK clients.
 semantic = [
     "qdrant-client>=1.12.0",
     "sentence-transformers>=3.3.0",
 ]
 # Backwards-compat alias. Deprecated since v1.3.14 — prefer `[semantic]`.
-# Kept so existing `pip install openconstructionerp[ai]` commands still work.
+# Kept so existing `pip install construction-estimator-ai[ai]` commands still work.
 ai = [
-    "openconstructionerp[semantic]",
+    "construction-estimator-ai[semantic]",
 ]
 # Computer vision for PDF takeoff
 cv = [
@@ -135,7 +135,7 @@ cv = [
     "Pillow>=12.1.1",
 ]
 # Deprecated alias since v2.5.0 — `duckdb` is in base deps now.
-# Kept so existing `pip install openconstructionerp[analytics]` commands
+# Kept so existing `pip install construction-estimator-ai[analytics]` commands
 # continue to work without failing.
 analytics = []
 # S3-compatible object storage backend (MinIO / AWS S3 / Backblaze B2 /
@@ -146,7 +146,7 @@ s3 = [
 ]
 # Everything
 all = [
-    "openconstructionerp[server,vector,semantic,cv,s3,analytics]",
+    "construction-estimator-ai[server,vector,semantic,cv,s3,analytics]",
 ]
 # Development tools
 dev = [

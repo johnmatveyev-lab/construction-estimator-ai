@@ -1,9 +1,9 @@
-# OpenConstructionERP v2.0.0 — Second stable release
+# Construction Estimator AI v2.0.0 — Second stable release
 
 The second major stable release. Supersedes the entire 1.x line and
 establishes the platform baseline going forward.
 
-`pip install --upgrade openconstructionerp`
+`pip install --upgrade construction-estimator-ai`
 
 ## 🔧 Reliability
 
@@ -58,19 +58,19 @@ establishes the platform baseline going forward.
 
 ## 📚 Full changelog
 
-See [CHANGELOG.md](https://github.com/datadrivenconstruction/OpenConstructionERP/blob/main/CHANGELOG.md#200--2026-04-20).
+See [CHANGELOG.md](https://github.com/datadrivenconstruction/construction-estimator-ai/blob/main/CHANGELOG.md#200--2026-04-20).
 
 ## 💾 Install
 
 ```bash
-pip install openconstructionerp==2.0.0
+pip install construction-estimator-ai==2.0.0
 ```
 
 or
 
 ```bash
-git clone https://github.com/datadrivenconstruction/OpenConstructionERP.git
-cd OpenConstructionERP
+git clone https://github.com/datadrivenconstruction/construction-estimator-ai.git
+cd Construction Estimator AI
 docker compose up -d
 ```
 

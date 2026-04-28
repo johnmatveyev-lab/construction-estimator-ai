@@ -41,7 +41,7 @@ const CACHE_KEY = 'oe_update_cache_v1';
 const DISMISS_KEY = 'oe_update_dismissed_version_session';
 
 const GITHUB_RELEASES_API =
-  'https://api.github.com/repos/datadrivenconstruction/OpenConstructionERP/releases/latest';
+  'https://api.github.com/repos/datadrivenconstruction/construction-estimator-ai/releases/latest';
 
 interface ReleaseInfo {
   version: string;
@@ -217,7 +217,7 @@ export function useUpdateCheck(): ReleaseInfo | null {
           notes: data.body ?? '',
           url:
             data.html_url ??
-            'https://github.com/datadrivenconstruction/openconstructionerp/releases',
+            'https://github.com/datadrivenconstruction/construction-estimator-ai/releases',
           publishedAt: data.published_at ?? '',
         };
         writeCache(info);
@@ -273,7 +273,7 @@ export function UpdateNotification({ forceShow = false, hideDismiss = false }: U
         notes: data.body ?? '',
         url:
           data.html_url ??
-          'https://github.com/datadrivenconstruction/OpenConstructionERP/releases',
+          'https://github.com/datadrivenconstruction/construction-estimator-ai/releases',
         publishedAt: data.published_at ?? '',
       };
       writeCache(info);
@@ -494,7 +494,7 @@ function UpdateFullModal({
       key: 'pip',
       title: t('update.method_pip', { defaultValue: 'pip / PyPI' }),
       subtitle: t('update.method_pip_sub', { defaultValue: 'Recommended for Python installs' }),
-      cmd: 'pip install --upgrade openconstructionerp',
+      cmd: 'pip install --upgrade construction-estimator-ai',
     },
     {
       key: 'source',

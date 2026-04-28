@@ -28,13 +28,13 @@ export function AboutPage() {
       {/* Header */}
       <div className="text-center py-6">
         <a
-          href="https://openconstructionerp.com?utm_source=app&utm_medium=about"
+          href="https://construction-estimator-ai.com?utm_source=app&utm_medium=about"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-oe-blue hover:text-oe-blue-dark transition-colors mb-4"
         >
           <Globe size={13} />
-          openconstructionerp.com
+          construction-estimator-ai.com
           <ExternalLink size={11} />
         </a>
         <div className="flex items-center justify-center gap-2 mb-4">
@@ -44,7 +44,7 @@ export function AboutPage() {
           </span>
           <span className="text-xs font-semibold uppercase tracking-widest text-emerald-600">Open Source</span>
         </div>
-        <h1 className="text-3xl font-bold text-content-primary tracking-tight">OpenConstructionERP</h1>
+        <h1 className="text-3xl font-bold text-content-primary tracking-tight">Construction Estimator AI</h1>
         <p className="mt-2 text-base text-content-secondary">
           {t('about.tagline', { defaultValue: 'The #1 open-source platform for construction cost estimation' })}
         </p>
@@ -80,7 +80,7 @@ export function AboutPage() {
             ))}
           </div>
           <p className="mt-4 text-sm text-content-secondary leading-relaxed">
-            {t('about.platform_desc', { defaultValue: 'OpenConstructionERP covers the full construction estimation workflow — BOQ editing, 4D scheduling, 5D cost modeling, AI-powered estimation, CAD/BIM quantity takeoff (RVT, IFC, DWG, DGN), tendering, and reporting. Supports regional classification standards and custom schemas.' })}
+            {t('about.platform_desc', { defaultValue: 'Construction Estimator AI covers the full construction estimation workflow — BOQ editing, 4D scheduling, 5D cost modeling, AI-powered estimation, CAD/BIM quantity takeoff (RVT, IFC, DWG, DGN), tendering, and reporting. Supports regional classification standards and custom schemas.' })}
           </p>
 
           {/* Community — invite for feedback & ideas */}
@@ -205,7 +205,7 @@ export function AboutPage() {
           </div>
 
           <p className="text-sm text-content-secondary leading-relaxed mb-4">
-            {t('about.ddc_desc', { defaultValue: 'The company behind OpenConstructionERP. Data Driven Construction develops open-source tools and commercial solutions for the global construction industry. Our mission: make professional cost estimation accessible, transparent, and AI-augmented — from a solo quantity surveyor to enterprise-scale contractors.' })}
+            {t('about.ddc_desc', { defaultValue: 'The company behind Construction Estimator AI. Data Driven Construction develops open-source tools and commercial solutions for the global construction industry. Our mission: make professional cost estimation accessible, transparent, and AI-augmented — from a solo quantity surveyor to enterprise-scale contractors.' })}
           </p>
 
           {/* Product cards with links */}
@@ -468,7 +468,7 @@ export function AboutPage() {
               </p>
             </div>
             <a
-              href="https://openconstructionerp.com/docs.html"
+              href="https://construction-estimator-ai.com/docs.html"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-lg bg-oe-blue px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-oe-blue/90 transition-colors"
@@ -500,7 +500,7 @@ export function AboutPage() {
                   <Handshake size={18} className="text-oe-blue" />
                 </div>
                 <h2 className="text-2xl font-bold tracking-tight text-content-primary">
-                  {t('about.support_title', { defaultValue: 'Support OpenConstructionERP' })}
+                  {t('about.support_title', { defaultValue: 'Support Construction Estimator AI' })}
                 </h2>
               </div>
               <p className="text-sm text-content-secondary leading-relaxed max-w-xl mx-auto">
@@ -512,7 +512,7 @@ export function AboutPage() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-border-light/60 dark:bg-white/[0.06]">
               {/* Star on GitHub */}
               <a
-                href="https://github.com/datadrivenconstruction/OpenConstructionERP"
+                href="https://github.com/datadrivenconstruction/construction-estimator-ai"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group relative flex flex-col items-center gap-2 bg-surface-primary/80 backdrop-blur-sm px-5 py-6 hover:bg-amber-50/70 dark:hover:bg-amber-900/15 transition-colors"
@@ -649,7 +649,7 @@ export function AboutPage() {
             </h2>
           </div>
           <p className="text-sm text-content-secondary leading-relaxed mb-3">
-            {t('about.license_desc', { defaultValue: 'OpenConstructionERP is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0). This means you can freely use, modify, and distribute the software, as long as any modifications are also made available under the same license.' })}
+            {t('about.license_desc', { defaultValue: 'Construction Estimator AI is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0). This means you can freely use, modify, and distribute the software, as long as any modifications are also made available under the same license.' })}
           </p>
           <div className="flex flex-wrap gap-2">
             <Badge variant="success" size="sm">Free to use</Badge>

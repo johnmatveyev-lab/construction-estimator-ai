@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to OpenConstructionERP are documented here.
+All notable changes to Construction Estimator AI are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -33,7 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [2.6.15] — 2026-04-27
 
 ### Added
-- Provenance markers across exporters and runtime artifacts so a forked deploy can be traced back. COBie/IDS/Excel/PDF/SARIF exports stamp `OpenConstructionERP · DDC-CWICR-OE-2026` in document metadata; SVG favicon carries an RDF authorship block; JWT tokens include `iss: openconstructionerp`; outbound catalog HTTP requests advertise the project User-Agent.
+- Provenance markers across exporters and runtime artifacts so a forked deploy can be traced back. COBie/IDS/Excel/PDF/SARIF exports stamp `Construction Estimator AI · DDC-CWICR-OE-2026` in document metadata; SVG favicon carries an RDF authorship block; JWT tokens include `iss: construction-estimator-ai`; outbound catalog HTTP requests advertise the project User-Agent.
 
 ## [2.6.14] — 2026-04-27
 
@@ -67,7 +67,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 ### Fixed — Issue #96 (CLI / installer)
-- **`openconstructionerp upgrade`** new command that pip-installs into the *same* Python env it's running in (uses `sys.executable -m pip`). The Windows installer creates a private venv at `%LOCALAPPDATA%\OpenConstructionERP\venv`; running `pip install --upgrade openconstructionerp` from any other shell upgraded the user's global Python instead, leaving the launcher's venv pinned to the old wheel — so the startup banner kept reporting the old version even though pip claimed success. The new command always lands in the right env. `version` now also prints `Site-packages: …` so users can see which interpreter the launcher is actually using.
+- **`construction-estimator-ai upgrade`** new command that pip-installs into the *same* Python env it's running in (uses `sys.executable -m pip`). The Windows installer creates a private venv at `%LOCALAPPDATA%\Construction Estimator AI\venv`; running `pip install --upgrade construction-estimator-ai` from any other shell upgraded the user's global Python instead, leaving the launcher's venv pinned to the old wheel — so the startup banner kept reporting the old version even though pip claimed success. The new command always lands in the right env. `version` now also prints `Site-packages: …` so users can see which interpreter the launcher is actually using.
 
 ### Fixed — BOQ editor
 - **VAT row no longer hardcoded.** Removed the German-19% fallback in `boqHelpers.ts`. The Net→VAT→Gross footer is now driven from the `tax`-category row in Markups & Overheads (single source of truth, matches the backend PDF/Excel exporters). When no tax markup exists, the VAT and Gross Total rows are hidden; adding any tax markup re-introduces them with the correct rate.
@@ -381,7 +381,7 @@ QA-report stability sweep. Triaged a 65-bug audit; ~70% were already-fixed or fa
 ### Build / Install
 - `backend/requirements.txt` reduced from 236-line freeze (torch, openai, anthropic, playwright, pyinstaller, etc.) to a 4-line `-e .[server]` shim. Saves GBs on `pip install -r`.
 - `Makefile` `dev` target split: `dev-backend`, `dev-frontend` for two-terminal Windows workflow; `dev-unix` keeps the POSIX-only `&` form.
-- `openestimate init-db --reset` flag added — deletes existing DB before init. Without it, prints a warning if a previous DB is present at the data dir.
+- `cestimate init-db --reset` flag added — deletes existing DB before init. Without it, prints a warning if a previous DB is present at the data dir.
 - `pyproject.toml` upper version bounds added on pandas/pyarrow/pydantic/sqlalchemy/alembic/fastapi/uvicorn/duckdb/httpx — prevents pip from resolving breaking-major releases.
 - `Dockerfile.unified` base image bumped `node:20-alpine` → `node:22-alpine` (rollup-plugin-visualizer 8.x requires node>=22).
 
@@ -397,7 +397,7 @@ Hotfix release for installer regression on Windows (issue #87).
 - `install.sh` `curl` calls now use `-f` to fail-fast on HTTP 4xx/5xx (no more HTML error pages written to `docker-compose.yml`).
 - `install.sh` Python detection picks the first interpreter actually ≥3.12 instead of falling back to whatever `python3` resolves to.
 - `install.sh` and `install.ps1` honour `OE_VERSION` env var for pip/uv paths.
-- Marketing site: replaced dead `get.openconstructionerp.com` install CTAs with raw GitHub install-script URL on hero + final CTA.
+- Marketing site: replaced dead `get.constructionestimator.ai` install CTAs with raw GitHub install-script URL on hero + final CTA.
 
 ## [2.5.0] — 2026-04-25
 
@@ -456,7 +456,7 @@ Post-v2.3.0 audit hardening.
 ### Added
 - Pluggable `EmailBackend` (console/smtp/noop/memory) + `send_password_reset()` typed helper.
 - `Contact.tenant_id` column + IDOR guard via tenant scoping (migration `v231`).
-- `openestimate welcome` CLI + first-run interactive browser prompt.
+- `cestimate welcome` CLI + first-run interactive browser prompt.
 
 ### Fixed
 - `RedisCache.get/set/delete` errors now logged via rate-limited `_RateLimitedLogger`.
@@ -1042,7 +1042,7 @@ sidebar's normal items.
 ``README.md`` was rewritten to a 53-line minimal version in d3d2319
 that dropped the Table of Contents menu, the comparison table, the
 feature gallery, and the workflow diagram.  This release restores
-the rich 450-line version (badges, ToC table, why-OpenConstructionERP
+the rich 450-line version (badges, ToC table, why-Construction Estimator AI
 table, vendor comparison, complete-estimation-workflow diagram, 12
 feature blocks with screenshots, regional standards table, tech
 stack, architecture diagram) — bumped to v1.4.6 in the version
@@ -1800,7 +1800,7 @@ in one click.
   ``frontend/package.json`` but not the Python package.  ``/api/health``
   has therefore been reporting ``version: "1.3.31"`` across the entire
   v1.4.x series because ``app.config.Settings.app_version`` reads from
-  ``importlib.metadata.version("openconstructionerp")``.  Bumped
+  ``importlib.metadata.version("construction-estimator-ai")``.  Bumped
   directly to ``1.4.3`` so the next deploy reports the real version.
 - ``bim_hub/router.py`` CAD upload handler referenced ``cad_path`` and
   ``cad_dir`` variables that were never defined after the storage
@@ -2178,7 +2178,7 @@ in one click.
 ### Added
 - **Pluggable storage backend** (`app/core/storage.py`) with
   `LocalStorageBackend` (default) and `S3StorageBackend` (opt-in via
-  `pip install openconstructionerp[s3]`). Supports MinIO / AWS / Backblaze /
+  `pip install construction-estimator-ai[s3]`). Supports MinIO / AWS / Backblaze /
   DigitalOcean Spaces.
 - **BIM Element Groups** — new `oe_bim_element_group` table for saved
   selections. Dynamic groups recompute members from a filter; static
@@ -2428,7 +2428,7 @@ in one click.
 - Trademark disclaimer on comparison table
 
 ### Changed
-- CLI command renamed from `openestimate` to `openconstructionerp`
+- CLI command renamed from `cestimate` to `construction-estimator-ai`
 - DDC Toolkit → DDC cad2data in all references
 - README screenshots use real PNG files (not placeholder JPGs)
 

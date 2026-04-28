@@ -1,27 +1,27 @@
 <div align="center">
 
-# OpenConstructionERP
+# Construction Estimator AI
 
 **Open-source ERP for construction estimation and project management**
 
 Professional BOQ, 4D/5D planning, AI-powered estimation, CAD/BIM takeoff — all in one platform.
 
-[▶ Watch the 12-min walkthrough](https://www.youtube.com/watch?v=X06cIaroAeI) · [Demo](https://openconstructionerp.com) · [Documentation](https://openconstructionerp.com/docs) · [Discussions](https://t.me/datadrivenconstruction) · [Report Bug](https://github.com/datadrivenconstruction/OpenConstructionERP/issues)
+[▶ Watch the 12-min walkthrough](https://www.youtube.com/watch?v=X06cIaroAeI) · [Demo](https://constructionestimator.ai) · [Documentation](https://constructionestimator.ai/docs) · [Discussions](https://t.me/datadrivenconstruction) · [Report Bug](https://github.com/datadrivenconstruction/construction-estimator-ai/issues)
 
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
-[![Version](https://img.shields.io/badge/version-2.6.10-green)](https://github.com/datadrivenconstruction/OpenConstructionERP/releases/tag/v2.6.10)
-[![PyPI](https://img.shields.io/pypi/v/openconstructionerp?color=informational&label=pypi)](https://pypi.org/project/openconstructionerp/)
-[![Downloads (pepy · per month)](https://static.pepy.tech/personalized-badge/openconstructionerp?period=month&units=international_system&left_color=grey&right_color=blue&left_text=downloads%20(pepy%20%C2%B7%20per%20month))](https://pepy.tech/project/openconstructionerp)
-[![Stars](https://img.shields.io/github/stars/datadrivenconstruction/OpenConstructionERP?style=flat&logo=github)](https://github.com/datadrivenconstruction/OpenConstructionERP/stargazers)
+[![Version](https://img.shields.io/badge/version-2.6.10-green)](https://github.com/datadrivenconstruction/construction-estimator-ai/releases/tag/v2.6.10)
+[![PyPI](https://img.shields.io/pypi/v/construction-estimator-ai?color=informational&label=pypi)](https://pypi.org/project/construction-estimator-ai/)
+[![Downloads (pepy · per month)](https://static.pepy.tech/personalized-badge/construction-estimator-ai?period=month&units=international_system&left_color=grey&right_color=blue&left_text=downloads%20(pepy%20%C2%B7%20per%20month))](https://pepy.tech/project/construction-estimator-ai)
+[![Stars](https://img.shields.io/github/stars/datadrivenconstruction/construction-estimator-ai?style=flat&logo=github)](https://github.com/datadrivenconstruction/construction-estimator-ai/stargazers)
 <br/>
-[![Last commit](https://img.shields.io/github/last-commit/datadrivenconstruction/OpenConstructionERP?color=informational)](https://github.com/datadrivenconstruction/OpenConstructionERP/commits/main)
+[![Last commit](https://img.shields.io/github/last-commit/datadrivenconstruction/construction-estimator-ai?color=informational)](https://github.com/datadrivenconstruction/construction-estimator-ai/commits/main)
 ![Languages](https://img.shields.io/badge/languages-21-orange)
 ![Cost Items](https://img.shields.io/badge/cost_items-55%2C000%2B-red)
 
-<img src="docs/screenshots/hero-overview.jpg" alt="OpenConstructionERP — Dashboard Overview" width="800" />
+<img src="docs/screenshots/hero-overview.jpg" alt="Construction Estimator AI — Dashboard Overview" width="800" />
 
 <video src="https://github.com/user-attachments/assets/20b9b585-93ac-4829-a3dc-0ede9ca9e2fc" controls width="800" playsinline>
-  <a href="https://github.com/datadrivenconstruction/OpenConstructionERP/releases/download/v2.0.0/oce_full_demo.mp4">▶ 1-minute teaser (your browser can't inline this — click for full 12-min walkthrough)</a>
+  <a href="https://github.com/datadrivenconstruction/construction-estimator-ai/releases/download/v2.0.0/oce_full_demo.mp4">▶ 1-minute teaser (your browser can't inline this — click for full 12-min walkthrough)</a>
 </video>
 
 <sub>🎬 <b>1-minute teaser above</b> · for the full 12-minute walkthrough → <a href="https://www.youtube.com/watch?v=X06cIaroAeI"><b>watch on YouTube</b></a> · onboarding → BoQ → BIM → DWG → PDF → AI → dashboard</sub>
@@ -45,7 +45,7 @@ Professional BOQ, 4D/5D planning, AI-powered estimation, CAD/BIM takeoff — all
 <td valign="top">
 
 **Getting Started**
-- [Why OpenConstructionERP?](#why-openconstructionerp)
+- [Why Construction Estimator AI?](#why-construction-estimator-ai)
 - [See It In Action](#see-it-in-action)
 - [Quick Start](#quick-start)
 - [Demo Accounts](#demo-accounts)
@@ -125,7 +125,7 @@ Professional BOQ, 4D/5D planning, AI-powered estimation, CAD/BIM takeoff — all
 ---
 
 ⭐ <b>If you want to see new updates and database versions and if you find our tools useful please give our repositories a star to see more similar applications for the construction industry.</b>
-Star OpenConstructionERP on GitHub and be instantly notified of new releases.
+Star Construction Estimator AI on GitHub and be instantly notified of new releases.
 <p align="center">
   <br>
   <img src="https://github.com/datadrivenconstruction/cad2data-Revit-IFC-DWG-DGN-pipeline-with-conversion-validation-qto/blob/main/DDC_in_additon/DDC_readme_content/OCE%20star%20GitHub.gif" width="100%"/>
@@ -173,13 +173,13 @@ The second stable release — shipped **April 20, 2026**. Supersedes the entire 
 </tr>
 </table>
 
-See the [full v2.0.0 changelog](CHANGELOG.md#200--2026-04-20) or the [v2.0.0 GitHub release](https://github.com/datadrivenconstruction/OpenConstructionERP/releases/tag/v2.0.0).
+See the [full v2.0.0 changelog](CHANGELOG.md#200--2026-04-20) or the [v2.0.0 GitHub release](https://github.com/datadrivenconstruction/construction-estimator-ai/releases/tag/v2.0.0).
 
 ---
 
-## Why OpenConstructionERP?
+## Why Construction Estimator AI?
 
-Construction cost estimation software is expensive, closed-source, and locked to specific regions. OpenConstructionERP changes that.
+Construction cost estimation software is expensive, closed-source, and locked to specific regions. Construction Estimator AI changes that.
 
 | What you get | How it works |
 |-------------|-------------|
@@ -195,7 +195,7 @@ Construction cost estimation software is expensive, closed-source, and locked to
 <table>
 <tr>
 <th align="left">Capability</th>
-<th align="center">OpenConstructionERP</th>
+<th align="center">Construction Estimator AI</th>
 <th align="center">Enterprise BIM Suites</th>
 <th align="center">CAD Takeoff Software</th>
 <th align="center">Legacy Estimating Tools</th>
@@ -219,7 +219,7 @@ Construction cost estimation software is expensive, closed-source, and locked to
 <tr><td><b>BIM requirements (IDS/COBie)</b></td><td align="center">&#10004; import + export</td><td align="center">&#10006;</td><td align="center">&#10006;</td><td align="center">&#10006;</td><td align="center">&#10006;</td></tr>
 </table>
 
-<sub>Comparison reflects typical category capabilities based on publicly available information as of Q1 2026. Pricing is approximate (per-seat, list price) and varies by vendor and region. OpenConstructionERP is an independent open-source project and is not affiliated with any commercial vendor in the categories above.</sub>
+<sub>Comparison reflects typical category capabilities based on publicly available information as of Q1 2026. Pricing is approximate (per-seat, list price) and varies by vendor and region. Construction Estimator AI is an independent open-source project and is not affiliated with any commercial vendor in the categories above.</sub>
 
 ---
 
@@ -306,7 +306,7 @@ Each block below is a short GIF cut from the full walkthrough above — same ord
 
 ### Complete Estimation Workflow
 
-OpenConstructionERP covers the full lifecycle — from first sketch to final tender submission:
+Construction Estimator AI covers the full lifecycle — from first sketch to final tender submission:
 
 ```
   Upload              Convert            Validate           Estimate           Tender
@@ -479,30 +479,30 @@ Get productive in under 10 minutes:
 ### Recommended: pip install (1 command, full app)
 
 ```bash
-pip install --upgrade openconstructionerp
-openestimate
+pip install --upgrade construction-estimator-ai
+cestimate
 ```
 
-That's it. Installs backend + pre-built React frontend in one wheel (~7.4 MB), opens your browser at **http://localhost:8080**, creates a SQLite database, and seeds the three demo accounts on first boot. No Docker, no Node.js, no extra services. [PyPI package](https://pypi.org/project/openconstructionerp/).
+That's it. Installs backend + pre-built React frontend in one wheel (~7.4 MB), opens your browser at **http://localhost:8080**, creates a SQLite database, and seeds the three demo accounts on first boot. No Docker, no Node.js, no extra services. [PyPI package](https://pypi.org/project/construction-estimator-ai/).
 
 > **Ubuntu / Debian users:** on Ubuntu 23.04+ (including Ubuntu 26) and Debian 12+, `pip install` directly to the system Python fails with `error: externally-managed-environment` (PEP 668). Use a venv:
 > ```bash
 > sudo apt install -y python3.12 python3.12-venv
 > python3.12 -m venv venv && source venv/bin/activate
-> pip install --upgrade openconstructionerp
+> pip install --upgrade construction-estimator-ai
 > ```
 > Full Linux guide with system deps and troubleshooting: [docs/INSTALL_LINUX.md](docs/INSTALL_LINUX.md).
 
-If something looks off, run `openestimate doctor` for a per-check OK/WARN/ERROR report.
+If something looks off, run `cestimate doctor` for a per-check OK/WARN/ERROR report.
 
 ### Alternative 1: One-line installer (auto-detects Docker / uv / pip)
 
 ```bash
 # Linux / macOS
-curl -fsSL https://raw.githubusercontent.com/datadrivenconstruction/OpenConstructionERP/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/datadrivenconstruction/construction-estimator-ai/main/scripts/install.sh | bash
 
 # Windows (PowerShell)
-irm https://raw.githubusercontent.com/datadrivenconstruction/OpenConstructionERP/main/scripts/install.ps1 | iex
+irm https://raw.githubusercontent.com/datadrivenconstruction/construction-estimator-ai/main/scripts/install.ps1 | iex
 ```
 
 Picks Docker if installed, otherwise uv, otherwise pip. Runs at **http://localhost:8080**.
@@ -510,8 +510,8 @@ Picks Docker if installed, otherwise uv, otherwise pip. Runs at **http://localho
 ### Alternative 2: Docker compose
 
 ```bash
-git clone https://github.com/datadrivenconstruction/OpenConstructionERP.git
-cd OpenConstructionERP
+git clone https://github.com/datadrivenconstruction/construction-estimator-ai.git
+cd Construction Estimator AI
 make quickstart
 ```
 
@@ -520,8 +520,8 @@ Open **http://localhost:8080** — builds everything in ~2 minutes.
 ### Alternative 3: Local development (clone + npm + uvicorn)
 
 ```bash
-git clone https://github.com/datadrivenconstruction/OpenConstructionERP.git
-cd OpenConstructionERP
+git clone https://github.com/datadrivenconstruction/construction-estimator-ai.git
+cd Construction Estimator AI
 
 # Install dependencies
 pip install -e ./backend[server]
@@ -641,16 +641,16 @@ flowchart TB
 
 ## Support the Project
 
-OpenConstructionERP is built and maintained by the community. If you find it useful:
+Construction Estimator AI is built and maintained by the community. If you find it useful:
 
-- ⭐ **[Star this repo](https://github.com/datadrivenconstruction/OpenConstructionERP)** — helps others discover the project
+- ⭐ **[Star this repo](https://github.com/datadrivenconstruction/construction-estimator-ai)** — helps others discover the project
 - 💬 **[Join Discussions](https://t.me/datadrivenconstruction)** — ask questions, share ideas, help others
-- 🐛 **[Report issues](https://github.com/datadrivenconstruction/OpenConstructionERP/issues)** — help us improve
+- 🐛 **[Report issues](https://github.com/datadrivenconstruction/construction-estimator-ai/issues)** — help us improve
 - 💼 **[Professional consulting](https://datadrivenconstruction.io/contact-support/)** — custom deployment, training, enterprise support
 
 ## Security
 
-OpenConstructionERP includes security hardening for production deployments:
+Construction Estimator AI includes security hardening for production deployments:
 - Path traversal protection on all file download endpoints
 - CORS wildcard blocking in production mode
 - Bounded input validation on bulk price operations
@@ -659,7 +659,7 @@ OpenConstructionERP includes security hardening for production deployments:
 
 **Do not open public GitHub issues for security vulnerabilities.**
 Report privately via
-[GitHub Security Advisories](https://github.com/datadrivenconstruction/OpenConstructionERP/security/advisories/new)
+[GitHub Security Advisories](https://github.com/datadrivenconstruction/construction-estimator-ai/security/advisories/new)
 or by email to
 [info@datadrivenconstruction.io](mailto:info@datadrivenconstruction.io).
 See [SECURITY.md](SECURITY.md) for the full coordinated-disclosure
@@ -679,7 +679,7 @@ tender-submission use. See [NOTICE](NOTICE) and [TERMS.md](TERMS.md) §4.
 All product names, logos, and trademarks referenced in this repository
 are property of their respective owners. Any comparative references to
 commercial categories or products are made for fair comparative purposes
-based on publicly available information. OpenConstructionERP is an
+based on publicly available information. Construction Estimator AI is an
 independent project and is not affiliated with, endorsed by, or sponsored
 by any third-party trademark owners. Full attributions in [NOTICE](NOTICE).
 

@@ -10,7 +10,7 @@ Test isolation
 ~~~~~~~~~~~~~~
 Per ``feedback_test_isolation.md`` we MUST point ``DATABASE_URL`` at a
 fresh temp SQLite file BEFORE ``app.database`` is first imported, otherwise
-the tests would hammer ``backend/openestimate.db``. We therefore set the
+the tests would hammer ``backend/cestimate.db``. We therefore set the
 env var at the top of the module, before any ``from app...`` line runs.
 """
 
@@ -235,7 +235,7 @@ async def test_get_report_sarif(
     levels = {r["level"] for r in run["results"]}
     assert "error" in levels
     assert "warning" in levels
-    assert run["tool"]["driver"]["name"] == "OpenConstructionERP"
+    assert run["tool"]["driver"]["name"] == "Construction Estimator AI"
     encoded_msg = " ".join(r["message"]["text"] for r in run["results"])
     assert "Außenwände" in encoded_msg
 

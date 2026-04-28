@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Full sitemap for /pro section
-Sitemap: https://openconstructionerp.com/pro/sitemap.xml
+Sitemap: https://constructionestimator.ai/pro/sitemap.xml
 
 # Crawl politeness
 Crawl-delay: 1

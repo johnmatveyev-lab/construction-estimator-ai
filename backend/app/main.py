@@ -1,4 +1,4 @@
-# OpenConstructionERP — DataDrivenConstruction (DDC)
+# Construction Estimator AI — DataDrivenConstruction (DDC)
 # CWICR Cost Database Engine · CAD2DATA Pipeline
 # Copyright (c) 2026 Artem Boiko / DataDrivenConstruction
 # AGPL-3.0 License · DDC-CWICR-OE-2026
@@ -6,7 +6,7 @@
 
 Usage:
     uvicorn app.main:create_app --factory --reload --port 8000
-    openestimate serve  (CLI mode — also serves frontend)
+    cestimate serve  (CLI mode — also serves frontend)
 """
 
 # ── Runtime compatibility shims ─────────────────────────────────────────────
@@ -89,7 +89,7 @@ def configure_logging(settings: Settings) -> None:
 def _init_vector_db() -> None:
     """Initialize vector database on startup (non-blocking, never fatal).
 
-    Vector search is an important feature of OpenConstructionERP —
+    Vector search is an important feature of Construction Estimator AI —
     it powers semantic cost-item matching, BOQ auto-classification,
     and assembly suggestions. We support two backends:
 
@@ -127,7 +127,7 @@ def _init_vector_db() -> None:
         else:
             logger.warning(
                 "LanceDB init failed (%s). Semantic search is disabled. "
-                "Install the embedded vector backend with: pip install openconstructionerp[vector]",
+                "Install the embedded vector backend with: pip install construction-estimator-ai[vector]",
                 error,
             )
     except Exception as exc:  # noqa: BLE001 — intentional: never fatal
@@ -606,7 +606,7 @@ def create_app() -> FastAPI:
         )
         cors_origins = [o for o in cors_origins if o != "*"]
         if not cors_origins:
-            cors_origins = ["https://openconstructionerp.com"]
+            cors_origins = ["https://constructionestimator.ai"]
 
     app.add_middleware(
         CORSMiddleware,
@@ -910,11 +910,11 @@ def create_app() -> FastAPI:
 
         As required by AGPL-3.0, this endpoint provides access to the
         complete corresponding source code of this application.
-        DataDrivenConstruction · OpenConstructionERP · DDC-CWICR-OE-2026
+        DataDrivenConstruction · Construction Estimator AI · DDC-CWICR-OE-2026
         """
         return {
             "license": "AGPL-3.0",
-            "source_code": "https://github.com/datadrivenconstruction/OpenConstructionERP",
+            "source_code": "https://github.com/datadrivenconstruction/construction-estimator-ai",
             "copyright": "Copyright (c) 2026 Artem Boiko / DataDrivenConstruction",
             "notice": (
                 "This software is licensed under AGPL-3.0. "
@@ -1339,7 +1339,7 @@ def create_app() -> FastAPI:
 
     @app.on_event("startup")
     async def startup() -> None:
-        _section("OpenConstructionERP")
+        _section("Construction Estimator AI")
         logger.info(
             "Starting %s v%s (env=%s)",
             settings.app_name,
@@ -1349,7 +1349,7 @@ def create_app() -> FastAPI:
 
         # Validate secrets and configuration outside local development.
         # HS256 requires at least 32 bytes of entropy (RFC 7518 §3.2).
-        _insecure_secrets = {"change-me-in-production", "openestimate-local-dev-key", ""}
+        _insecure_secrets = {"change-me-in-production", "cestimate-local-dev-key", ""}
         _jwt_too_short = len(settings.jwt_secret.encode("utf-8")) < 32
         _jwt_is_default = settings.jwt_secret in _insecure_secrets
         # Any non-development environment must have a real secret. We treat
@@ -1671,7 +1671,7 @@ def create_app() -> FastAPI:
         asyncio.create_task(_reports_scheduler())
 
         _section("Ready")
-        # Friendly multi-line ready banner. The CLI (`openestimate serve`)
+        # Friendly multi-line ready banner. The CLI (`cestimate serve`)
         # exposes OE_CLI_HOST / OE_CLI_PORT / OE_CLI_DATA_DIR so we can show
         # an accurate URL after the socket is actually bound. If those env
         # vars are absent (e.g. `uvicorn app.main:create_app --factory`), we
@@ -1681,7 +1681,7 @@ def create_app() -> FastAPI:
         _cli_data_dir = os.environ.get("OE_CLI_DATA_DIR")
         if _cli_host and _cli_port:
             _url = f"http://{_cli_host}:{_cli_port}"
-            logger.info("OpenConstructionERP is ready at %s", _url)
+            logger.info("Construction Estimator AI is ready at %s", _url)
             # Demo passwords are now per-installation (BUG-D01 fix). The
             # actual values were either supplied via DEMO_*_PASSWORD env
             # vars or generated in ``_seed_demo_account`` and persisted to
@@ -1695,7 +1695,7 @@ def create_app() -> FastAPI:
             )
             if _cli_data_dir:
                 logger.info("Data directory: %s", _cli_data_dir)
-            logger.info("Press Ctrl+C to stop. Docs: https://openconstructionerp.com/docs")
+            logger.info("Press Ctrl+C to stop. Docs: https://constructionestimator.ai/docs")
         else:
             logger.info("Application started successfully")
 

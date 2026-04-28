@@ -1,4 +1,4 @@
-"""Pluggable email service for OpenConstructionERP.
+"""Pluggable email service for Construction Estimator AI.
 
 Public API (import from ``app.core.email``):
 
