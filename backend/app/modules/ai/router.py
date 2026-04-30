@@ -22,7 +22,7 @@ from fastapi import APIRouter, Depends, File, Form, Header, HTTPException, Respo
 logger = logging.getLogger(__name__)
 
 from app.dependencies import CurrentUserId, RequirePermission, SessionDep, check_ai_rate_limit
-from app.modules.ai.ai_client import call_ai, resolve_provider_and_key
+from app.modules.ai.ai_client import call_ai, resolve_provider_key_model
 from app.modules.ai.schemas import (
     AISettingsResponse,
     AISettingsUpdate,

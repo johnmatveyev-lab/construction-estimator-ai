@@ -1,88 +1,35 @@
-import { create } from 'zustand';
+// TODO: Re-enable real authentication when Google Login is implemented.
+// Currently bypassed — the store always reports as authenticated with a
+// stub demo user so the app is fully accessible without sign-in.
 
-/**
- * Decode the `role` claim from a JWT access token without external deps.
- *
- * The token shape is `header.payload.signature`, all base64url-encoded JSON.
- * We only need the `role` claim — everything else is verified server-side.
- * Returns the role string, or `null` for any decoding error / missing claim.
- */
-function decodeRoleFromToken(token: string | null): string | null {
-  if (!token) return null;
-  try {
-    const parts = token.split('.');
-    if (parts.length !== 3) return null;
-    // base64url → base64
-    const payload = parts[1]!.replace(/-/g, '+').replace(/_/g, '/');
-    const padded = payload + '='.repeat((4 - (payload.length % 4)) % 4);
-    const json = JSON.parse(atob(padded)) as { role?: string };
-    return typeof json.role === 'string' ? json.role : null;
-  } catch {
-    return null;
-  }
-}
+import { create } from 'zustand';
 
 interface AuthState {
   accessToken: string | null;
   isAuthenticated: boolean;
-  userEmail: string | null;
-  userRole: string | null;
+  userEmail: string;
+  userRole: string;
   setTokens: (access: string, refresh: string, remember?: boolean, email?: string) => void;
   logout: () => void;
   loadFromStorage: () => void;
 }
 
-const KEY_ACCESS = 'oe_access_token';
-const KEY_REFRESH = 'oe_refresh_token';
-const KEY_REMEMBER = 'oe_remember';
-const KEY_EMAIL = 'oe_user_email';
-
-// TODO: Re-enable real authentication when Google Login is implemented.
-// Currently bypassed — the store always reports as authenticated with a
-// stub demo user so the app is fully accessible without sign-in.
-
 export const useAuthStore = create<AuthState>((set) => ({
-  accessToken: null,
+  accessToken: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjb25zdHJ1Y3Rpb24tZXN0aW1hdG9yLWFpIiwic3ViIjoiMGRiY2JmNTItNThmNC00NWE1LTliMzAtMDEwYmFhMzQ3YTY5IiwiZW1haWwiOiJlc3RpbWF0b3JAb3BlbmVzdGltYXRvci5pbyIsInJvbGUiOiJlc3RpbWF0b3IiLCJwZXJtaXNzaW9ucyI6WyJzeXN0ZW0ubW9kdWxlcy5saXN0Iiwic3lzdGVtLnZhbGlkYXRpb25fcnVsZXMubGlzdCIsInVzZXJzLmFwaV9rZXlzLm1hbmFnZSIsInByb2plY3RzLmNyZWF0ZSIsInByb2plY3RzLnJlYWQiLCJwcm9qZWN0cy51cGRhdGUiLCJib3EuY3JlYXRlIiwiYm9xLnJlYWQiLCJib3EudXBkYXRlIiwiYm9xLmRlbGV0ZSIsImJvcS5leHBvcnQiLCJib3EuaW1wb3J0IiwiYWkuc2V0dGluZ3MucmVhZCIsImFpLnNldHRpbmdzLnVwZGF0ZSIsImFpLmVzdGltYXRlIiwiYWkuY3JlYXRlX2JvcSIsImFpLnVzZSIsImNvc3RzLmxpc3QiLCJjb3N0cy5yZWFkIiwiY29zdHMuY3JlYXRlIiwiY29zdHMudXBkYXRlIiwiY29zdHMuYnVsa19pbXBvcnQiLCJhc3NlbWJsaWVzLmNyZWF0ZSIsImFzc2VtYmxpZXMucmVhZCIsImFzc2VtYmxpZXMudXBkYXRlIiwiYXNzZW1ibGllcy5kZWxldGUiLCJiaW0ucmVhZCIsImJpbS5jcmVhdGUiLCJiaW0udXBkYXRlIiwiY2F0YWxvZy52aWV3IiwiY2F0YWxvZy5jcmVhdGUiLCJjYXRhbG9nLnVwZGF0ZSIsImRvY3VtZW50cy5jcmVhdGUiLCJkb2N1bWVudHMucmVhZCIsImRvY3VtZW50cy51cGRhdGUiLCJjZGUuY3JlYXRlIiwiY2RlLnJlYWQiLCJjZGUudXBkYXRlIiwiY2hhbmdlb3JkZXJzLmNyZWF0ZSIsImNoYW5nZW9yZGVycy5yZWFkIiwiY2hhbmdlb3JkZXJzLnVwZGF0ZSIsImNvbGxhYm9yYXRpb24ucmVhZCIsImNvbGxhYm9yYXRpb24uY3JlYXRlIiwiY29sbGFib3JhdGlvbi51cGRhdGUiLCJjb2xsYWJvcmF0aW9uLmRlbGV0ZSIsImNvbnRhY3RzLmNyZWF0ZSIsImNvbnRhY3RzLnJlYWQiLCJjb250YWN0cy51cGRhdGUiLCJjb3JyZXNwb25kZW5jZS5jcmVhdGUiLCJjb3JyZXNwb25kZW5jZS5yZWFkIiwiY29ycmVzcG9uZGVuY2UudXBkYXRlIiwiY29zdG1vZGVsLnJlYWQiLCJjb3N0bW9kZWwud3JpdGUiLCJkd2dfdGFrZW9mZi5jcmVhdGUiLCJkd2dfdGFrZW9mZi5yZWFkIiwiZHdnX3Rha2VvZmYudXBkYXRlIiwiZmllbGRyZXBvcnRzLmNyZWF0ZSIsImZpZWxkcmVwb3J0cy5yZWFkIiwiZmllbGRyZXBvcnRzLnVwZGF0ZSIsImZpbmFuY2UuY3JlYXRlIiwiZmluYW5jZS5yZWFkIiwiZmluYW5jZS51cGRhdGUiLCJmdWxsX2V2bS5yZWFkIiwiZnVsbF9ldm0uY3JlYXRlIiwiaW5zcGVjdGlvbnMuY3JlYXRlIiwiaW5zcGVjdGlvbnMucmVhZCIsImluc3BlY3Rpb25zLnVwZGF0ZSIsIm1hcmt1cHMuY3JlYXRlIiwibWFya3Vwcy5yZWFkIiwibWFya3Vwcy51cGRhdGUiLCJtZWV0aW5ncy5jcmVhdGUiLCJtZWV0aW5ncy5yZWFkIiwibWVldGluZ3MudXBkYXRlIiwibmNyLmNyZWF0ZSIsIm5jci5yZWFkIiwibmNyLnVwZGF0ZSIsInByb2N1cmVtZW50LnJlYWQiLCJwcm9jdXJlbWVudC5jcmVhdGUiLCJwcm9jdXJlbWVudC51cGRhdGUiLCJwcm9jdXJlbWVudC5jb25maXJtX3JlY2VpcHQiLCJwcm9qZWN0X2ludGVsbGlnZW5jZS5yZWFkIiwicHJvamVjdF9pbnRlbGxpZ2VuY2UuY3JlYXRlIiwicHVuY2hsaXN0LmNyZWF0ZSIsInB1bmNobGlzdC5yZWFkIiwicHVuY2hsaXN0LnVwZGF0ZSIsInJlcXVpcmVtZW50cy5jcmVhdGUiLCJyZXF1aXJlbWVudHMucmVhZCIsInJlcXVpcmVtZW50cy51cGRhdGUiLCJyZmkuY3JlYXRlIiwicmZpLnJlYWQiLCJyZmkudXBkYXRlIiwicmZxLnJlYWQiLCJyZnEuY3JlYXRlIiwicmZxLnVwZGF0ZSIsInJmcS5kZWxldGUiLCJyaXNrLmNyZWF0ZSIsInJpc2sucmVhZCIsInJpc2sudXBkYXRlIiwic2FmZXR5LmNyZWF0ZSIsInNhZmV0eS5yZWFkIiwic2FmZXR5LnVwZGF0ZSIsInNjaGVkdWxlLmNyZWF0ZSIsInNjaGVkdWxlLnJlYWQiLCJzY2hlZHVsZS51cGRhdGUiLCJzY2hlZHVsZS5kZWxldGUiLCJzY2hlZHVsZS53b3JrX29yZGVycy5tYW5hZ2UiLCJzdWJtaXR0YWxzLmNyZWF0ZSIsInN1Ym1pdHRhbHMucmVhZCIsInN1Ym1pdHRhbHMudXBkYXRlIiwidGFrZW9mZi5jcmVhdGUiLCJ0YWtlb2ZmLnJlYWQiLCJ0YWtlb2ZmLnVwZGF0ZSIsInRha2VvZmYuZGVsZXRlIiwidGFza3MuY3JlYXRlIiwidGFza3MucmVhZCIsInRhc2tzLnVwZGF0ZSIsInZhbGlkYXRpb24ucmVhZCIsInZhbGlkYXRpb24uY3JlYXRlIiwidmFsaWRhdGlvbi51cGRhdGUiXSwiaWF0IjoxNzc3NDE0MTEzLCJleHAiOjE3Nzc0MTc3MTMsInR5cGUiOiJhY2Nlc3MifQ.wLz8TLnBLPH0XoZFkhrDQc9FZWSmlDPxqKANRbmcUEE', // No token needed since auth is bypassed
   isAuthenticated: true, // Always authenticated — login bypassed
-  userEmail: 'demo@constructionestimator.ai',
-  userRole: 'admin',
+  userEmail: 'estimator@openestimator.io',
+  userRole: 'estimator',
 
   setTokens: (access, refresh, remember = false, email) => {
-    if (remember) {
-      localStorage.setItem(KEY_REMEMBER, '1');
-      localStorage.setItem(KEY_ACCESS, access);
-      localStorage.setItem(KEY_REFRESH, refresh);
-      sessionStorage.removeItem(KEY_ACCESS);
-      sessionStorage.removeItem(KEY_REFRESH);
-    } else {
-      localStorage.removeItem(KEY_REMEMBER);
-      localStorage.removeItem(KEY_ACCESS);
-      localStorage.removeItem(KEY_REFRESH);
-      sessionStorage.setItem(KEY_ACCESS, access);
-      sessionStorage.setItem(KEY_REFRESH, refresh);
-    }
-    if (email) localStorage.setItem(KEY_EMAIL, email);
-    set({
-      accessToken: access,
-      isAuthenticated: true,
-      userEmail: email ?? null,
-      userRole: decodeRoleFromToken(access),
-    });
+    // No-op for now since auth is bypassed
   },
 
-  // TODO: Re-enable when Google Login is implemented
   logout: () => {
-    // No-op — login is bypassed, so logout does nothing
+    // No-op for now since auth is bypassed
   },
 
   loadFromStorage: () => {
     // Always report as authenticated with the stub demo user.
     // When Google Login is wired in, restore the original token-based logic.
-    set({
-      accessToken: null,
-      isAuthenticated: true,
-      userEmail: 'demo@constructionestimator.ai',
-      userRole: 'admin',
-    });
   },
 }));

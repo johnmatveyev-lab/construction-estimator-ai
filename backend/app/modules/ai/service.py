@@ -29,7 +29,7 @@ async def _safe_publish(name: str, data: dict, source_module: str = "") -> None:
         _logger_ev.debug("Event publish skipped: %s", name)
 
 
-from app.modules.ai.ai_client import call_ai, extract_json, resolve_provider_and_key
+from app.modules.ai.ai_client import call_ai, extract_json, resolve_provider_key_model
 from app.modules.ai.models import AIEstimateJob, AISettings
 from app.modules.ai.prompts import (
     CAD_IMPORT_PROMPT,
@@ -331,7 +331,7 @@ class AIService:
 
         # Resolve which AI provider to use
         try:
-            provider, api_key = resolve_provider_and_key(settings)
+            provider, api_key, model = resolve_provider_key_model(settings)
         except ValueError as exc:
             logger.warning("AI provider config error for user %s: %s", user_id, exc)
             raise HTTPException(
@@ -378,6 +378,7 @@ class AIService:
                 api_key=api_key,
                 system=SYSTEM_PROMPT,
                 prompt=prompt,
+                model=model,
             )
             duration_ms = int((time.monotonic() - start_time) * 1000)
 
@@ -509,7 +510,7 @@ class AIService:
         settings = await self.settings_repo.get_by_user_id(uid)
 
         try:
-            provider, api_key = resolve_provider_and_key(settings)
+            provider, api_key, model = resolve_provider_key_model(settings)
         except ValueError as exc:
             logger.warning("AI provider config error for user %s: %s", user_id, exc)
             raise HTTPException(
@@ -552,6 +553,7 @@ class AIService:
                 prompt=prompt,
                 image_base64=image_b64,
                 image_media_type=media_type,
+                model=model,
             )
             duration_ms = int((time.monotonic() - start_time) * 1000)
 
@@ -685,7 +687,7 @@ class AIService:
         settings = await self.settings_repo.get_by_user_id(uid)
 
         try:
-            provider, api_key = resolve_provider_and_key(settings)
+            provider, api_key, model = resolve_provider_key_model(settings)
         except ValueError as exc:
             logger.warning("AI provider config error for user %s: %s", user_id, exc)
             raise HTTPException(
@@ -821,6 +823,7 @@ class AIService:
                     api_key=api_key,
                     system=SYSTEM_PROMPT,
                     prompt=prompt,
+                    model=model,
                 )
             elif image_b64:
                 prompt = SMART_IMPORT_VISION_PROMPT.format(filename=filename)
@@ -831,6 +834,7 @@ class AIService:
                     prompt=prompt,
                     image_base64=image_b64,
                     image_media_type=image_mime or "image/jpeg",
+                    model=model,
                 )
             else:
                 prompt = SMART_IMPORT_PROMPT.format(filename=filename, text=extracted_text[:15000])
@@ -839,6 +843,7 @@ class AIService:
                     api_key=api_key,
                     system=SYSTEM_PROMPT,
                     prompt=prompt,
+                    model=model,
                 )
 
             duration_ms = int((time.monotonic() - start_time) * 1000)

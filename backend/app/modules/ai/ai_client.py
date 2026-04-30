@@ -31,6 +31,24 @@ DEEPSEEK_MODEL = "deepseek-chat"
 # Timeout for AI API calls (2 minutes — large BOQ generation can be slow)
 AI_TIMEOUT = 120.0
 
+# Model mappings from frontend choices to API model strings
+_MODEL_MAPPINGS = {
+    # Anthropic
+    "claude-sonnet": "claude-sonnet-4-20250514",
+    "claude-opus": "claude-opus-4-20250514",
+    "claude-haiku": "claude-haiku-4-20250514",
+    # OpenAI
+    "gpt-4o": "gpt-4o",
+    "gpt-4o-mini": "gpt-4o-mini",
+    "gpt-4-turbo": "gpt-4-turbo",
+    # Gemini
+    "gemini": "gemini-2.0-flash",  # Default Gemini model when just "gemini" is selected
+    "gemini-flash": "gemini-2.0-flash",
+    "gemini-pro": "gemini-1.5-pro",
+    # OpenRouter (use as-is, they accept many model names)
+    # Mistral, Groq, etc. use defaults from config; no specific frontend choices
+}
+
 
 # ── Anthropic Claude ─────────────────────────────────────────────────────────
 
@@ -194,7 +212,11 @@ async def call_gemini(
 
     Returns:
         Tuple of (response_text, tokens_used).
+
+    Raises:
+        httpx.HTTPStatusError: On API errors.
     """
+    logger.info(f"[call_gemini] Using model: {model}")  # DEBUG log
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
 
     parts: list[dict[str, Any]] = []
@@ -349,17 +371,19 @@ async def call_ai(
     prompt: str,
     image_base64: str | None = None,
     image_media_type: str = "image/jpeg",
+    model: str | None = None,
     max_tokens: int = 4096,
 ) -> tuple[str, int]:
     """Route an AI call to the correct provider.
 
     Args:
-        provider: One of "anthropic", "openai", "gemini".
+        provider: One of "anthropic", "openai", "gemini", etc.
         api_key: Provider API key.
         system: System prompt.
         prompt: User prompt.
         image_base64: Optional base64 image.
         image_media_type: Image MIME type.
+        model: Optional model identifier to use (overrides defaults).
         max_tokens: Max response tokens.
 
     Returns:
@@ -399,6 +423,7 @@ async def call_ai(
                 prompt,
                 image_base64,
                 image_media_type,
+                model=model,
                 max_tokens=max_tokens,
             )
 
@@ -482,18 +507,18 @@ def extract_json(text: str) -> Any:
     return None
 
 
-def resolve_provider_and_key(
+def resolve_provider_key_model(
     settings: Any,
     preferred_model: str | None = None,
-) -> tuple[str, str]:
-    """Determine which AI provider and API key to use based on user settings.
+) -> tuple[str, str, str]:
+    """Determine which AI provider, API key, and model to use based on user settings.
 
     Args:
         settings: AISettings ORM object with api key fields.
         preferred_model: Optional model preference override.
 
     Returns:
-        Tuple of (provider_name, api_key).
+        Tuple of (provider_name, api_key, model_string).
 
     Raises:
         ValueError: If no API key is configured.
@@ -501,6 +526,9 @@ def resolve_provider_and_key(
     from app.core.crypto import decrypt_secret
 
     model = preferred_model or (settings.preferred_model if settings else "claude-sonnet")
+    logger.info(f"[resolve_provider_key_model] Input preferred_model: {preferred_model}, settings.preferred_model: {settings.preferred_model if settings else 'None'}, resolved model before mapping: {model}")
+    api_model = _MODEL_MAPPINGS.get(model, model)  # Map to API string, fallback to as-is
+    logger.info(f"[resolve_provider_key_model] After mapping: {api_model}")
 
     # Map model preferences to providers
     _MODEL_PROVIDER_MAP: list[tuple[list[str], str, str]] = [
@@ -525,7 +553,7 @@ def resolve_provider_and_key(
             if raw:
                 decrypted = decrypt_secret(raw)
                 if decrypted:
-                    return provider_name, decrypted
+                    return provider_name, decrypted, api_model
                 # key exists but is undecryptable (JWT_SECRET rotated) —
                 # fall through so the fallback loop can try other providers
             break  # matched model but no (usable) key — fall through to fallback
@@ -554,7 +582,7 @@ def resolve_provider_and_key(
             if key_val:
                 decrypted = decrypt_secret(key_val)
                 if decrypted:
-                    return provider_name, decrypted
+                    return provider_name, decrypted, api_model
                 undecryptable = True
 
     if undecryptable:
