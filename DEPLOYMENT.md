@@ -1,175 +1,181 @@
 # OpenConstructionERP Deployment Guide
 
-This guide covers deploying OpenConstructionERP to production using Vercel (frontend), Railway (backend), and Supabase (database).
+Deploy OpenConstructionERP to production using **Vercel** (frontend), **Railway** (backend), **Supabase** (database), and **Firebase** (alternative frontend hosting).
 
 ## Architecture Overview
 
 ```
-┌─────────────────────────────────────────────────────────────────────┐
-│                           VERCEL                                     │
-│  Frontend (React SPA)                                                │
-│  URL: https://openconstructionerp.vercel.app                        │
-└─────────────────────────────────────────────────────────────────────┘
-                              │
-                              │ /api/* rewrites to
-                              ▼
-┌─────────────────────────────────────────────────────────────────────┐
-│                           RAILWAY                                    │
-│  Backend (FastAPI)                                                   │
-│  URL: https://openconstructionerp-backend.up.railway.app             │
-└─────────────────────────────────────────────────────────────────────┘
-                              │
-                              ▼
-┌─────────────────────────────────────────────────────────────────────┐
-│                          SUPABASE                                    │
-│  PostgreSQL Database                                                 │
-│  Project: openconstructionerp (ref: fzyrvfwqzjanedbmvrdw)           │
-└─────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────┐
+│  FRONTEND HOSTING OPTIONS                                                │
+│  ┌──────────────────────────────┐  ┌──────────────────────────────┐    │
+│  │  Vercel                      │  │  Firebase Hosting            │    │
+│  │  https://frontend-xxx.vercel │  │  https://openconstructionerp │    │
+│  │  .app                        │  │  .web.app                    │    │
+│  └──────────────────────────────┘  └──────────────────────────────┘    │
+│                                    │                                   │
+│                                    │ /api/* rewrites to               │
+│                                    ▼                                   │
+├─────────────────────────────────────────────────────────────────────────┤
+│  BACKEND (Railway)                                                       │
+│  https://openconstructionerp-backend.up.railway.app                      │
+│                                                                          │
+│  Environment Variables Required:                                         │
+│  - DATABASE_URL: Supabase PostgreSQL connection string                   │
+│  - JWT_SECRET: Authentication secret                                     │
+│  - ALLOWED_ORIGINS: Frontend URLs (comma-separated)                       │
+└─────────────────────────────────────────────────────────────────────────┘
+                                    │
+                                    ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│  SUPABASE (Database)                                                     │
+│  Project ID: fzyrvfwqzjanedbmvrdw                                        │
+│  Region: us-east-1                                                       │
+│                                                                          │
+│  Schema: 50+ tables deployed via migration                               │
+└─────────────────────────────────────────────────────────────────────────┘
 ```
+
+---
+
+## Current Deployment Status
+
+| Service | Status | URL |
+|---------|--------|-----|
+| **Firebase Hosting** | ✅ Deployed | https://openconstructionerp.web.app |
+| **Vercel Frontend** | ✅ Deployed | https://frontend-h4jezlnwp-johnmatveyev-lab.vercel.app |
+| **Supabase DB** | ✅ Schema Ready | Project: fzyrvfwqzjanedbmvrdw |
+| **Railway Backend** | ⏳ Pending Setup | Needs `railway login` |
 
 ---
 
 ## Prerequisites
 
-- GitHub account
-- Vercel account (free tier)
-- Railway account (free tier)
-- Supabase account (free tier)
+- [Railway Account](https://railway.app) (free tier)
+- [Firebase Account](https://firebase.google.com) (Gmail)
+- GitHub account connected to Railway
 
 ---
 
-## Step 1: Supabase Setup (Completed)
+## Quick Start
 
-Supabase project already created:
-- **Organization**: OpenConstructionERP
-- **Project**: openconstructionerp
-- **Reference ID**: fzyrvfwqzjanedbmvrdw
-- **Region**: us-east-1
+### Option 1: Firebase Frontend (Already Deployed)
 
-### Database Schema
+Your Firebase Hosting is live at: **https://openconstructionerp.web.app**
 
-The schema has been pushed to Supabase via `supabase db push`.
+### Option 2: Vercel Frontend (Already Deployed)
 
-To update the schema in the future:
-```bash
-cd backend
-supabase db push --linked -p "YOUR_DB_PASSWORD"
-```
+Your Vercel deployment is live at: **https://frontend-h4jezlnwp-johnmatveyev-lab.vercel.app**
 
 ---
 
-## Step 2: Backend Deployment (Railway)
+## Railway Backend Setup
 
-### 2.1 Login to Railway
+Railway requires **one-time browser login**.
 
 ```bash
+# 1. Login to Railway
 railway login
-```
 
-### 2.2 Initialize Railway Project
-
-```bash
+# 2. Initialize project
 cd openconstructionerp
 railway init
-```
+# Select "Empty Project"
+# Name: openconstructionerp-backend
 
-When prompted:
-- Select "Empty Project" (we'll configure via railway.toml)
-- Project name: `openconstructionerp-backend`
-
-### 2.3 Connect GitHub Repository
-
-1. Go to https://railway.app/dashboard
-2. Select the `openconstructionerp-backend` project
-3. Click "New Repository" → "GitHub"
-4. Connect to `datadrivenconstruction/openconstructionerp`
-5. Select the `main` branch
-
-### 2.4 Configure Environment Variables
-
-In Railway dashboard, add these environment variables:
-
-| Variable | Value | Notes |
-|----------|-------|-------|
-| `APP_ENV` | `production` | |
-| `DATABASE_URL` | `postgresql://postgres.fzyrvfwqzjanedbmvrdw:YOUR_DB_PASSWORD@aws-0-us-east-1.pooler.supabase.com:6543/postgres` | Replace YOUR_DB_PASSWORD |
-| `DATABASE_SYNC_URL` | `postgresql://postgres.fzyrvfwqzjanedbmvrdw:YOUR_DB_PASSWORD@aws-0-us-east-1.pooler.supabase.com:5432/postgres` | Replace YOUR_DB_PASSWORD |
-| `JWT_SECRET` | Generate with `openssl rand -base64 32` | Use a secure random string |
-| `ALLOWED_ORIGINS` | `https://openconstructionerp.vercel.app` | Your Vercel frontend URL |
-| `FRONTEND_URL` | `https://openconstructionerp.vercel.app` | |
-| `STORAGE_BACKEND` | `local` | |
-| `VECTOR_BACKEND` | `none` | Disable vector features |
-| `REDIS_URL` | Leave empty or remove | Not required for basic deployment |
-
-### 2.5 Configure Build Command
-
-The `railway.toml` is already configured to use the backend Dockerfile. Railway should auto-detect:
-
-- **Build Command**: Uses `deploy/docker/Dockerfile.backend`
-- **Health Check**: `/api/health`
-
-### 2.6 Deploy
-
-Railway will automatically deploy when you push to the `main` branch.
-
-To manually trigger a deployment:
-```bash
+# 3. Deploy
 railway up
 ```
 
+### Manual Railway Setup
+
+1. Go to https://railway.app/dashboard
+2. Create New Project → Deploy from GitHub
+3. Connect repository: `johnmatveyev-lab/construction-estimator-ai`
+4. Set environment variables:
+
+| Variable | Value |
+|----------|-------|
+| `DATABASE_URL` | `postgresql://postgres.fzyrvfwqzjanedbmvrdw:f9c3eAeQNdNU5ZqOcbZ4@aws-0-us-east-1.pooler.supabase.com:6543/postgres` |
+| `DATABASE_SYNC_URL` | `postgresql://postgres.fzyrvfwqzjanedbmvrdw:f9c3eAeQNdNU5ZqOcbZ4@aws-0-us-east-1.pooler.supabase.com:6543/postgres` |
+| `JWT_SECRET` | `aGNOQiZAvoBH3wko46hRDt+0E+zRQwwgIHD64+XUSqI=` |
+| `ALLOWED_ORIGINS` | `https://openconstructionerp.web.app,https://frontend-h4jezlnwp-johnmatveyev-lab.vercel.app` |
+| `APP_ENV` | `production` |
+
+5. Railway will auto-deploy from the `main` branch
+
 ---
 
-## Step 3: Frontend Deployment (Vercel)
+## Supabase Database
 
-The frontend is already connected to Vercel and auto-deploys on push to `main`.
+**Project Reference:** `fzyrvfwqzjanedbmvrdw`
 
-### Current Deployment
-- **URL**: https://frontend-h4jezlnwp-johnmatveyev-lab.vercel.app
-- **Alias**: https://frontend-alpha-ashen-92.vercel.app
+### Connection String Format
 
-### Update Backend URL
-
-Once Railway deploys, update `frontend/vercel.json` with the actual Railway backend URL:
-
-```json
-{
-  "framework": "vite",
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist",
-  "rewrites": [
-    { "source": "/api/(.*)", "destination": "https://YOUR-RAILWAY-APP.up.railway.app/api/$1" }
-  ]
-}
+```
+postgresql://postgres.fzyrvfwqzjanedbmvrdw:[PASSWORD]@aws-0-us-east-1.pooler.supabase.com:6543/postgres
 ```
 
-Then redeploy:
+### Verify Connection
+
+```bash
+supabase link --project-ref fzyrvfwqzjanedbmvrdw
+supabase migration list
+```
+
+### Apply Schema Updates
+
+```bash
+supabase db push --linked -p "f9c3eAeQNdNU5ZqOcbZ4"
+```
+
+---
+
+## Firebase Hosting Deployment
+
+### Deploy Frontend
+
 ```bash
 cd frontend
-vercel --prod
+firebase deploy --project openconstructionerp --only hosting
 ```
 
----
+### CI/CD with GitHub Actions
 
-## Step 4: Verify Deployment
+Create `.github/workflows/firebase-hosting.yml`:
 
-### Health Check
+```yaml
+name: Deploy to Firebase Hosting
 
-Backend health endpoint:
-```bash
-curl https://YOUR-RAILWAY-APP.up.railway.app/api/health
+on:
+  push:
+    branches: [main]
+    paths: [frontend/**]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: openconstructionerp
+        working-directory: frontend
 ```
 
-Expected response:
-```json
-{"status":"ok","version":"2.6.17"}
-```
+### Generate Firebase Service Account
 
-### Frontend
-
-Visit your Vercel frontend URL and verify:
-- [ ] Page loads without errors
-- [ ] No "Failed to fetch" errors in console
-- [ ] API calls are being proxied to backend
+1. Go to Firebase Console → Project Settings → Service Accounts
+2. Click "Generate new private key"
+3. Add as `FIREBASE_SERVICE_ACCOUNT` secret in GitHub
 
 ---
 
@@ -180,18 +186,18 @@ Visit your Vercel frontend URL and verify:
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
 | `APP_ENV` | Yes | `production` | Set to `production` |
-| `DATABASE_URL` | Yes | - | Supabase PostgreSQL connection string |
-| `DATABASE_SYNC_URL` | Yes | - | Synchronous DB connection (for migrations) |
+| `DATABASE_URL` | Yes | - | Supabase PostgreSQL pooled connection |
+| `DATABASE_SYNC_URL` | Yes | - | Supabase PostgreSQL direct connection |
 | `JWT_SECRET` | Yes | - | JWT signing secret (min 32 chars) |
-| `ALLOWED_ORIGINS` | Yes | - | Vercel frontend URL |
-| `FRONTEND_URL` | No | - | Public URL for email links |
-| `REDIS_URL` | No | - | Redis connection (optional) |
+| `ALLOWED_ORIGINS` | Yes | - | Comma-separated frontend URLs |
+| `FRONTEND_URL` | No | - | Primary frontend URL for email links |
+| `REDIS_URL` | No | - | Redis for Celery (optional) |
 | `STORAGE_BACKEND` | No | `local` | `local` or `s3` |
 | `VECTOR_BACKEND` | No | `lancedb` | `lancedb`, `qdrant`, or `none` |
 
-### Frontend (Vercel)
+### Frontend (Vercel/Firebase)
 
-No additional environment variables required. API calls use relative URLs (`/api/*`) which are rewritten to the backend.
+No additional environment variables required. API calls use relative URLs (`/api/*`) which are rewritten to the Railway backend.
 
 ---
 
@@ -199,52 +205,48 @@ No additional environment variables required. API calls use relative URLs (`/api
 
 ### Backend Issues
 
-1. **Database connection failed**
-   - Verify `DATABASE_URL` is correct
-   - Check Supabase dashboard for connection issues
-   - Ensure IP whitelist includes Railway's IPs (or use pooled connection)
+```bash
+# Check Railway logs
+railway logs
 
-2. **CORS errors**
-   - Verify `ALLOWED_ORIGINS` includes your Vercel frontend URL
-   - Check no trailing slashes
+# Redeploy
+railway redeploy
 
-3. **Health check failing**
-   - Check Railway logs: `railway logs`
-   - Ensure all required env vars are set
+# Check environment variables
+railway env list
+```
 
-### Frontend Issues
+### Database Connection Issues
 
-1. **Build failed**
-   - Run `npm run build` locally to see errors
-   - Check for TypeScript errors
+If you see "Tenant or user not found" error:
+1. Verify the connection string is correct
+2. Check Supabase dashboard for connection issues
+3. Try direct port (5432) instead of pooler port (6543)
 
-2. **API calls failing**
-   - Verify backend is running
-   - Check browser console for CORS errors
-   - Verify rewrite rule in `vercel.json`
+### CORS Errors
+
+Ensure `ALLOWED_ORIGINS` includes your exact frontend URL with no trailing slashes.
 
 ---
 
 ## Future Updates
 
-### Backend Updates
+### Backend (Railway)
 ```bash
 git push origin main
 # Railway auto-deploys
 ```
 
-### Frontend Updates
+### Frontend (Firebase)
 ```bash
-git push origin main
-# Vercel auto-deploys
+cd frontend
+firebase deploy --project openconstructionerp --only hosting
 ```
 
-### Database Migrations
-
-1. Make changes to `supabase/migrations/`
-2. Push migration:
+### Frontend (Vercel)
 ```bash
-supabase db push --linked -p "YOUR_DB_PASSWORD"
+cd frontend
+vercel --prod
 ```
 
 ---
@@ -253,4 +255,5 @@ supabase db push --linked -p "YOUR_DB_PASSWORD"
 
 - **GitHub Issues**: https://github.com/datadrivenconstruction/openconstructionerp/issues
 - **Supabase Dashboard**: https://supabase.com/dashboard/project/fzyrvfwqzjanedbmvrdw
+- **Firebase Console**: https://console.firebase.google.com/project/openconstructionerp/overview
 - **Railway Dashboard**: https://railway.app

@@ -692,6 +692,40 @@ Software is **not authorised** for download, use, or re-export to
 jurisdictions subject to comprehensive OFAC sanctions. See [NOTICE](NOTICE)
 for the full notice.
 
+## Cloud Deployment
+
+Deploy OpenConstructionERP to production using Vercel, Railway, and Supabase.
+
+### Architecture
+```
+Vercel (Frontend) → Railway (Backend) → Supabase (PostgreSQL)
+```
+
+### Quick Start
+
+1. **Supabase**: Project already created at `fzyrvfwqzjanedbmvrdw`
+2. **Frontend**: Already deployed at https://frontend-h4jezlnwp-johnmatveyev-lab.vercel.app
+3. **Backend**: Deploy to Railway
+   ```bash
+   railway login
+   railway init
+   railway up
+   ```
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for full instructions.
+
+### Environment Variables
+
+**Railway (Backend)**:
+| Variable | Description |
+|----------|-------------|
+| `DATABASE_URL` | Supabase PostgreSQL connection string |
+| `JWT_SECRET` | JWT signing secret |
+| `ALLOWED_ORIGINS` | Vercel frontend URL |
+| `APP_ENV` | Set to `production` |
+
+---
+
 ## License
 
 **AGPL-3.0** — see [LICENSE](LICENSE). Third-party attributions in
