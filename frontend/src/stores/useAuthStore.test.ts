@@ -5,7 +5,7 @@ describe('useAuthStore', () => {
   beforeEach(() => {
     localStorage.clear();
     sessionStorage.clear();
-    useAuthStore.setState({ accessToken: null, isAuthenticated: false, userEmail: null });
+    useAuthStore.setState({ accessToken: null, isAuthenticated: false, userEmail: '' });
   });
 
   it('should start unauthenticated', () => {

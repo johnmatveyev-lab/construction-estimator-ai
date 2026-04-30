@@ -1,11 +1,9 @@
 # OpenEstimate — Railway Deployment Configuration
 #
-# Deploy: click "Deploy on Railway" button in README, or:
-#   railway init
-#   railway up
+# Deploy: railway up
 
 [build]
-dockerfilePath = "deploy/docker/Dockerfile.unified"
+dockerfilePath = "deploy/docker/Dockerfile.backend"
 
 [deploy]
 healthcheckPath = "/api/health"
@@ -14,9 +12,28 @@ restartPolicyType = "ON_FAILURE"
 restartPolicyMaxRetries = 3
 
 [[services]]
-name = "openestimate"
+name = "openconstructionerp-backend"
 
 [services.env]
-SERVE_FRONTEND = "true"
-APP_ENV = "production"
-VECTOR_BACKEND = "lancedb"
+- APP_ENV = "production"
+- PYTHONUNBUFFERED = "1"
+
+# Supabase Database
+- DATABASE_URL = "${SUPABASE_DB_URL}"
+- DATABASE_SYNC_URL = "${SUPABASE_DB_URL}"
+
+# Auth
+- JWT_SECRET = "${JWT_SECRET}"
+
+# CORS (update with your Vercel frontend URL)
+- ALLOWED_ORIGINS = "${FRONTEND_URL}"
+
+# Redis (optional, for Celery background tasks)
+- REDIS_URL = "${REDIS_URL}"
+
+# Storage (local for Railway, can switch to S3 later)
+- STORAGE_BACKEND = "local"
+
+# Vector (disable LanceDB on serverless, use qdrant or none)
+- VECTOR_BACKEND = "none"
+- VECTOR_AUTO_BACKFILL = "false"
