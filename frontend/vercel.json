@@ -3,7 +3,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "https://openconstructionerp-backend.up.railway.app/api/$1" }
+    { "source": "/api/(.*)", "destination": "https://openconstructionerp-backend.fly.dev/api/$1" }
   ],
   "headers": [
     {
@@ -15,7 +15,7 @@
     {
       "source": "/api/(.*)",
       "headers": [
-        { "key": "Access-Control-Allow-Origin", "value": "https://openconstructionerp.web.app" },
+        { "key": "Access-Control-Allow-Origin", "value": "https://openconstructionerp.web.app,https://openconstructionerp-backend.fly.dev" },
         { "key": "Access-Control-Allow-Methods", "value": "GET, POST, PUT, DELETE, OPTIONS" },
         { "key": "Access-Control-Allow-Headers", "value": "Content-Type, Authorization, X-DDC-Client" }
       ]
